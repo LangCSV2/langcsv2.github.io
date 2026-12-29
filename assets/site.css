@@ -1287,22 +1287,40 @@ form.lead .lead-note{color:var(--muted)}
 /* 编号数字（01 / 02 / 03）统一走衬线，与标题同一语气 */
 .reason .rn,.step .sn,.way .w-num{font-family:var(--serif);font-weight:700}
 
-/* ---------- P0-2 合并后的品类卡：市场判断 + 起步组合 ---------- */
-.catcard .c-body{padding:24px}
-.catcard h3{font-size:22px;margin-bottom:8px}
+/* ---------- P0-2 合并后的品类卡：市场判断 + 起步组合 ----------
+   用 subgrid 让三张卡按行对齐：图 / 标题 / 描述 / 市场判断 / 起步组合 / 按钮
+   每一行的高度取三卡最大值，避免描述行数不同把后面的块顶歪 */
+.catcard{
+  display:grid;grid-template-rows:subgrid;grid-row:span 7;row-gap:0;
+  background:#fff;border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
+}
+.catcard .c-art{grid-row:1}
+.catcard .c-body{display:contents}
+.catcard h3{font-size:22px;line-height:1.3;margin:24px 24px 0}
+.catcard p{font-size:14px;color:var(--ink-2);line-height:1.8;margin:8px 24px 0}
 .catcard .c-note{
   font-size:13.5px;color:var(--ink-2);line-height:1.7;background:var(--wine-soft);
-  border-radius:12px;padding:12px 14px;margin:0 0 14px;
+  border-radius:12px;padding:12px 14px;margin:16px 24px 0;
 }
 .catcard .c-note b{
   display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
   color:var(--wine-deep);margin-bottom:3px;font-weight:700;
 }
-.catcard .c-meta{margin:0 0 18px;border-top:1px solid var(--line-2);padding-top:12px;display:grid;gap:8px}
-.catcard .c-meta div{display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline}
-.catcard .c-meta dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.catcard .c-meta dd{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.6}
-.catcard .c-body>.btn{margin-top:auto}
+.catcard .c-meta{display:contents}
+.catcard .c-meta div{
+  display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px;align-items:baseline;
+  margin:0 24px;padding-top:8px;
+}
+.catcard .c-meta div:first-child{
+  margin-top:16px;border-top:1px solid var(--line-2);padding-top:12px;
+}
+.catcard .c-meta dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;white-space:nowrap}
+.catcard .c-meta dd{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.6;text-wrap:pretty}
+.catcard p,.catcard .c-note{text-wrap:pretty}
+/* 起步组合按「+ / ·」处的空格换行，不把「现货印标识」这类词拆开 */
+.catcard .c-meta dd.c-kit{word-break:keep-all;overflow-wrap:anywhere}
+.catcard .c-body>.btn{margin:18px 24px 24px;justify-self:start;align-self:start}
 
 /* ---------- P0-1 移动端（≤720px）：头部只留品牌 + 语言 + 汉堡；隐藏 dock；二级导航渐隐提示 ---------- */
 @media (max-width:1000px){
@@ -1332,7 +1350,6 @@ form.lead .lead-note{color:var(--muted)}
   }
   .dock{display:none}
   .topbar .line{font-size:13px;line-height:1.55}
-  .catcard .c-meta div{grid-template-columns:72px 1fr}
 }
 @media print{
   body{padding-bottom:0}
