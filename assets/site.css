@@ -230,7 +230,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .benefit span{font-size:12.5px;color:var(--muted);line-height:1.65;display:block}
 .hero-art{position:relative}
 .hero-art .frame{
-  background:radial-gradient(circle at 50% 38%,#5c2f3a 0%,#3a1c24 58%,#2a1419 100%);
+  background:#fff;
   border-radius:20px;padding:14px;box-shadow:var(--sh-3);position:relative;overflow:hidden;
 }
 .hero-art .frame:after{
@@ -307,7 +307,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .sw:hover{transform:scale(1.1)}
 .sw.on{box-shadow:0 0 0 2px var(--wine);transform:scale(1.06)}
 .stage{
-  margin-top:18px;background:radial-gradient(circle at 50% 40%,#4d2630,#2a1419);
+  margin-top:18px;background:#fff;
   border-radius:12px;padding:10px;display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;
 }
 .stage-art{position:relative;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
@@ -355,7 +355,7 @@ form.lead .lead-note{font-size:11.5px;color:#9a815e;margin-top:10px;line-height:
 /* ---------- kits ---------- */
 .kits{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .kit{background:#fff;border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;display:flex;flex-direction:column}
-.kit-top{background:radial-gradient(circle at 50% 40%,#4d2630,#2a1419);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.kit-top{background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .kit-top svg{display:block;width:100%;height:auto}
 .kit-body{padding:20px;display:flex;flex-direction:column;flex:1}
 .kit-body h3{font-family:var(--serif);font-size:20px;margin:10px 0 8px}
@@ -365,7 +365,7 @@ form.lead .lead-note{font-size:11.5px;color:#9a815e;margin-top:10px;line-height:
 /* ---------- block 3 · market ---------- */
 .market{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .market-card{background:#fff;border:1px solid var(--line);border-radius:var(--rad);overflow:hidden}
-.market-card .m-art{background:radial-gradient(circle at 50% 40%,#4d2630,#2a1419);display:flex;align-items:center;justify-content:center}
+.market-card .m-art{background:#fff;display:flex;align-items:center;justify-content:center}
 .market-card .m-art svg{width:100%;height:auto;display:block}
 .market-card .m-body{padding:22px}
 .market-card h3{font-family:var(--serif);font-size:19px;margin-bottom:8px}
@@ -385,7 +385,7 @@ form.lead .lead-note{font-size:11.5px;color:#9a815e;margin-top:10px;line-height:
   display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;
 }
 .catcard:hover{transform:translateY(-3px);box-shadow:var(--sh-2)}
-.catcard .c-art{aspect-ratio:4/3;background:radial-gradient(circle at 50% 40%,#4d2630,#2a1419);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.catcard .c-art{aspect-ratio:4/3;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .catcard .c-art svg{width:100%;height:100%;display:block}
 .catcard .c-body{padding:22px;display:flex;flex-direction:column;flex:1}
 .catcard h3{font-family:var(--serif);font-size:21px;margin-bottom:4px}
@@ -524,7 +524,7 @@ form.lead .lead-note{font-size:11.5px;color:#9a815e;margin-top:10px;line-height:
 .phero p{font-size:16px;color:var(--ink-2);max-width:520px;line-height:1.85}
 .phero .cta-row{margin-top:26px}
 .phero-art .frame{
-  background:radial-gradient(circle at 50% 38%,#5c2f3a,#2a1419);border-radius:18px;
+  background:#fff;border-radius:18px;
   padding:12px;box-shadow:var(--sh-2);
 }
 .phero-art svg{display:block;width:100%;height:auto;border-radius:10px}
@@ -539,7 +539,7 @@ form.lead .lead-note{font-size:11.5px;color:#9a815e;margin-top:10px;line-height:
   display:flex;flex-direction:column;transition:.2s;
 }
 .subcard:hover{transform:translateY(-2px);box-shadow:var(--sh-2);border-color:#dccfc4}
-.subcard .s-art{background:radial-gradient(circle at 50% 40%,#4d2630,#2a1419);display:flex;align-items:center;justify-content:center}
+.subcard .s-art{background:#fff;display:flex;align-items:center;justify-content:center}
 .subcard .s-art svg{width:100%;height:auto;display:block}
 .subcard .s-body{padding:18px 20px}
 .subcard h3{font-family:var(--serif);font-size:17px;margin-bottom:2px}
@@ -550,7 +550,7 @@ form.lead .lead-note{font-size:11.5px;color:#9a815e;margin-top:10px;line-height:
 /* editorial picks */
 .edpicks{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .edpick{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.edpick .e-art{background:radial-gradient(circle at 50% 40%,#4d2630,#2a1419)}
+.edpick .e-art{background:#fff}
 .edpick .e-art svg{width:100%;height:auto;display:block}
 .edpick .e-body{padding:20px;display:flex;flex-direction:column;flex:1}
 .edpick h3{font-family:var(--serif);font-size:18px;margin:10px 0 6px}
@@ -565,7 +565,7 @@ form.lead .lead-note{font-size:11.5px;color:#9a815e;margin-top:10px;line-height:
 }
 .prow:last-child{border-bottom:0}
 .prow:hover{background:#fdfaf6}
-.prow .p-thumb{width:112px;border-radius:9px;overflow:hidden;background:var(--wine-dark)}
+.prow .p-thumb{width:112px;border-radius:9px;overflow:hidden;background:#fff}
 .prow .p-thumb svg{display:block;width:100%;height:auto}
 .prow h3{font-size:15.5px;margin-bottom:3px;font-family:var(--serif)}
 .prow .p-en{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
@@ -615,7 +615,7 @@ form.lead .lead-note{font-size:11.5px;color:#9a815e;margin-top:10px;line-height:
 /* product detail */
 .pdetail{display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:start}
 .gallery{display:grid;gap:10px}
-.gallery .g-main{border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#4d2630,#2a1419);box-shadow:var(--sh-2)}
+.gallery .g-main{border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--sh-2)}
 .gallery .g-main svg{display:block;width:100%;height:auto}
 .gallery .g-thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .gallery .g-thumbs button{
@@ -673,7 +673,7 @@ form.lead .lead-note{font-size:11.5px;color:#9a815e;margin-top:10px;line-height:
 .articles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .article{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
 .article:hover{transform:translateY(-3px);box-shadow:var(--sh-2)}
-.article .a-art{background:radial-gradient(circle at 50% 40%,#4d2630,#2a1419)}
+.article .a-art{background:#fff}
 .article .a-art svg{display:block;width:100%;height:auto}
 .article .a-body{padding:20px 22px;display:flex;flex-direction:column;flex:1}
 .article .a-meta{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--wine-deep);font-weight:700;margin-bottom:8px}
@@ -837,7 +837,7 @@ form.lead .lead-note{font-size:11.5px;color:#9a815e;margin-top:10px;line-height:
 .panel{display:flex;flex-direction:column}
 .panel>.tiny{margin-top:auto;padding-top:16px}
 .kit-body .tag{align-self:flex-start}
-.kit-mini{margin-top:14px;border-radius:10px;overflow:hidden;background:var(--wine-dark)}
+.kit-mini{margin-top:14px;border-radius:10px;overflow:hidden;background:#fff}
 .kit-mini svg{display:block;width:100%;height:auto}
 .result-box{flex:1}
 
@@ -848,12 +848,12 @@ form.lead .lead-note{font-size:11.5px;color:#9a815e;margin-top:10px;line-height:
   letter-spacing:.9px;text-transform:uppercase}
 .result-box h4{color:var(--wine-dark)}
 .result-box .pick b{color:var(--ink)}
-.kit-mini{background:radial-gradient(circle at 50% 40%,#4d2630,#2a1419)}
+.kit-mini{background:#fff}
 
 /* ---------- 统一的成品图容器（图片不带底色，由容器提供） ---------- */
 .s-art,.e-art,.m-art,.c-art,.kit-top,.g-main,.article .a-art,.prose .a-art,
 .prow .p-thumb,.pk-card .kit-top,.kit-mini,.stage,.hero-art .frame,.phero-art .frame{
-  background:radial-gradient(circle at 50% 40%,#4d2630 0%,#2a1419 100%);
+  background:#fff;
 }
 .s-art,.e-art,.m-art,.c-art,.kit-top,.g-main,.article .a-art,.prose .a-art,.prow .p-thumb{
   display:flex;align-items:center;justify-content:center;overflow:hidden;
@@ -877,7 +877,7 @@ form.lead .lead-note{font-size:11.5px;color:#9a815e;margin-top:10px;line-height:
 .s-art,.e-art,.prow .p-thumb{padding:6px 0}
 
 /* 画廊缩略图 / 产品行缩略图的底色 */
-.gallery .g-thumbs button{background:radial-gradient(circle at 50% 40%,#4d2630 0%,#2a1419 100%)}
+.gallery .g-thumbs button{background:#fff}
 .prow .p-thumb{border-radius:8px}
 
 /* 中文模式下眉标只留中文，避免双语重复 */
@@ -1253,3 +1253,7 @@ form.lead .lead-note{color:var(--muted)}
 .shade-now .shade-name{font-weight:600;color:#1d1d1f}
 @media (max-width:720px){.stage{grid-template-columns:1fr}.stage-art{width:200px;margin:0 auto}.stage-photo{height:200px}}
 .stage-txt b{letter-spacing:.06em}
+
+/* 色号切换：新图加载期间轻微淡出，加载完成淡入，避免“点了没反应”的错觉 */
+.stage-photo .pimg{transition:opacity .18s ease}
+.stage-photo .pimg.swapping{opacity:.35}

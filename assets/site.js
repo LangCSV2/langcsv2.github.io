@@ -128,7 +128,7 @@
       var zh = sw.getAttribute("data-zhname"), en = sw.getAttribute("data-enname");
       shadeName.textContent = currentLang() === "zh" ? (zh || en) : (en || zh);
     }
-    // 切换对应品类的真实色号成品图
+    // 切换对应品类的真实色号成品图（WebP，已预加载；淡出→加载完成→淡入）
     var set = sw.closest("[data-swatch]");
     var cat = set ? set.getAttribute("data-swatch") : null;
     var idx = sw.getAttribute("data-idx");
@@ -139,11 +139,33 @@
         var base = item.getAttribute("data-base");
         if (img && base) {
           var dir = img.getAttribute("src").replace(/[^/]*$/, "");
-          img.setAttribute("src", dir + base + "-" + idx + ".png");
+          swapStageImage(img, dir + base + "-" + idx + ".webp");
         }
       }
     }
   }
+  // 换图：同一张不重复请求；切换期间轻微淡出，加载完成（多数直接命中缓存）后淡入
+  function swapStageImage(img, src) {
+    if (!img || img.getAttribute("src") === src) return;
+    img.classList.add("swapping");
+    var done = function () { img.classList.remove("swapping"); };
+    img.addEventListener("load", done, { once: true });
+    img.addEventListener("error", done, { once: true });
+    img.setAttribute("src", src);
+  }
+  // 页面空闲时预加载全部 15 张色号舞台图（WebP 合计约 0.6MB），之后点色号即点即换
+  (function preloadStageImages() {
+    var run = function () {
+      if (!document.querySelector(".stage-art")) return;
+      var s = document.querySelector('script[src*="assets/site.js"]');
+      var dir = s ? s.src.replace(/site\.js.*$/, "") + "img/" : "assets/img/";
+      ["lip", "eye", "base"].forEach(function (cat) {
+        for (var i = 0; i < 5; i++) { var im = new Image(); im.src = dir + "stage-" + cat + "-" + i + ".webp"; }
+      });
+    };
+    if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 2500 });
+    else window.addEventListener("load", function () { setTimeout(run, 600); });
+  })();
   // 切换品类时同步该品类当前选中色号
   function activeShadeOf(cat) {
     var set = document.querySelector('[data-swatch="' + cat + '"]');
