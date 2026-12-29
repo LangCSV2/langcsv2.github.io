@@ -310,12 +310,9 @@
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeFModals(); });
 
-  /* ---------------- admin product overrides (localStorage > products.js) ---------------- */
+  /* ---------------- published product overrides (assets/products.js, written by admin) ---------------- */
   function applyProducts() {
-    var base = window.HS_PRODUCTS || {};
-    var local = {};
-    try { local = JSON.parse(localStorage.getItem("hs-admin-products") || "{}"); } catch (e) {}
-    var data = Object.assign({}, base, local);
+    var data = window.HS_PRODUCTS || {};
     var lang = currentLang();
     Object.keys(data).forEach(function (pid) {
       var p = data[pid] || {};

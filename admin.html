@@ -16,6 +16,7 @@ body{background:#f5f5f7;color:#1d1d1f;padding-bottom:60px}
 .aacts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .abtn{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:980px;border:1px solid #d2d2d7;background:#fff;font-size:13px;color:#1d1d1f;cursor:pointer;font-weight:500}
 .abtn:hover{border-color:#a8445f;color:#a8445f}
+.abtn:disabled{opacity:.55;cursor:default}
 .abtn-primary{background:#a8445f;border-color:#a8445f;color:#fff}
 .abtn-primary:hover{background:#8a2f49;border-color:#8a2f49;color:#fff}
 .abtn-danger{color:#c0392b;border-color:#f0d2ce}
@@ -39,6 +40,8 @@ body{background:#f5f5f7;color:#1d1d1f;padding-bottom:60px}
 .atip{font-size:12px;color:#6e6e73;margin-top:8px}
 .atoast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#1d1d1f;color:#fff;padding:10px 18px;border-radius:980px;font-size:13px;opacity:0;transition:.25s;z-index:50;pointer-events:none}
 .atoast.show{opacity:1;transform:translate(-50%,0)}
+.tok{flex:1;min-width:220px;border:1px solid #d2d2d7;border-radius:10px;padding:9px 11px;font-size:13px;font-family:inherit}
+.tok:focus{outline:none;border-color:#a8445f;box-shadow:0 0 0 3px rgba(168,68,95,.12)}
 @media (max-width:900px){.agrid{grid-template-columns:1fr}.acard{grid-template-columns:120px 1fr}}
 @media (max-width:600px){.acard{grid-template-columns:1fr}.acard .arow{grid-template-columns:1fr}.abar .awrap{height:auto;padding:10px 24px;flex-wrap:wrap}}
 </style>
@@ -50,24 +53,47 @@ body{background:#f5f5f7;color:#1d1d1f;padding-bottom:60px}
     <div class="aacts">
       <a class="abtn" href="index.html">查看网站</a>
       <label class="abtn" style="margin:0">导入 JSON<input type="file" id="importFile" accept=".json,.js,application/json" style="display:none"></label>
-      <button class="abtn abtn-primary" id="btnExport" type="button">导出 products.js</button>
+      <button class="abtn" id="btnExport" type="button">导出 products.js</button>
+      <button class="abtn" id="btnToken" type="button">设置 Token</button>
       <button class="abtn abtn-danger" id="btnResetAll" type="button">恢复默认</button>
+      <button class="abtn abtn-primary" id="btnPublish" type="button">发布到线上</button>
     </div>
   </div>
 </header>
 
 <main class="awrap">
   <div class="anote">
-    <b>使用说明：</b>修改名称、推荐理由或上传图片后会自动保存在当前浏览器（<code>localStorage</code>），刷新网站页面即时生效。
-    要让所有访客都看到修改，请点击 <b>导出 products.js</b>，把下载的文件覆盖到 <code>assets/products.js</code> 后重新上传站点即可（纯静态后台，无需服务器）。
-    图片上传会自动压缩到 900px 以内的 JPG。
+    <b>使用说明：</b>修改名称、推荐理由或上传图片后先存为<b>草稿</b>（只在这台设备的浏览器里），不影响线上访客。
+    改完点右上角 <b>发布到线上</b>：后台通过 GitHub API 直接更新仓库的 <code>assets/products.js</code>（新图片会上传到 <code>assets/img/custom/</code>），约 1–2 分钟后全站生效，换手机、换电脑改也一样。
+    首次使用请先点 <b>设置 Token</b> 填入一个有该仓库写权限的 GitHub Token（只存在你本机浏览器，不会写进网页代码）。也可以继续用 <b>导出 products.js</b> 手动发布。图片上传会自动压缩到 900px 以内的 JPG。
+  </div>
+  <div class="anote" id="tokenPanel" style="display:none">
+    <b>设置 GitHub Token</b>
+    <div style="margin:8px 0 10px">在 GitHub 生成一个只对这个仓库有写权限的 Token：头像 → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>；
+      <b>Repository access</b> 选 <code>Only select repositories</code> 并勾选 <code>langcsv2.github.io</code>；<b>Repository permissions → Contents</b> 设为 <code>Read and write</code>。生成后粘贴到下面。</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <input type="password" id="tokenInput" class="tok" placeholder="github_pat_… 或 ghp_…" autocomplete="off">
+      <button class="abtn abtn-primary" id="btnSaveToken" type="button">保存并验证</button>
+      <button class="abtn" id="btnClearToken" type="button">清除 Token</button>
+    </div>
+    <div id="tokenState" style="margin-top:8px;font-size:12px;color:#6e6e73"></div>
   </div>
   <div class="agrid" id="plist"></div>
   <div class="atip" id="tip"></div>
 </main>
 <div class="atoast" id="toast"></div>
 
+<script src="assets/products.js"></script>
 <script>
+var REPO = "LangCSV2/langcsv2.github.io";
+var BRANCH = "main";
+var PRODUCTS_PATH = "assets/products.js";
+var TOKEN_KEY = "hs-admin-gh-token";
+var LS_KEY = "hs-admin-products";
+var PUBLISHED = window.HS_PRODUCTS || {};
+var state = {};
+try { state = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch (e) { state = {}; }
+
 var DEFAULTS = {
   "veil-gloss": {
     "en": "Veil Lip Gloss",
@@ -158,14 +184,11 @@ var DEFAULTS = {
     "why_zh": "融进底妆，没有粉感边，与唇妆同卡配色。一个色号，把两个品类系在一起。"
   }
 };
-var LS_KEY = "hs-admin-products";
-var state = {};
-try { state = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch (e) { state = {}; }
 
 function toast(msg) {
   var t = document.getElementById("toast");
   t.textContent = msg; t.classList.add("show");
-  clearTimeout(t._tm); t._tm = setTimeout(function () { t.classList.remove("show"); }, 1800);
+  clearTimeout(t._tm); t._tm = setTimeout(function () { t.classList.remove("show"); }, 2200);
 }
 function saveState() {
   try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { toast("保存失败：图片过大，请压缩后重试"); }
@@ -175,10 +198,27 @@ function esc(s) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
   });
 }
+/* 草稿 > 已发布 > 默认 */
 function current(pid, field) {
-  var d = DEFAULTS[pid], s = state[pid] || {};
+  var s = state[pid] || {}, p = PUBLISHED[pid] || {}, d = DEFAULTS[pid];
   if (s[field] !== undefined && s[field] !== "") return s[field];
+  if (p[field] !== undefined && p[field] !== "") return p[field];
   return d[field];
+}
+function buildOverrides() {
+  var out = {};
+  Object.keys(DEFAULTS).forEach(function (pid) {
+    out[pid] = {};
+    ["img", "zh", "en", "why_zh", "why_en"].forEach(function (f) {
+      var v = current(pid, f);
+      if (v !== undefined && v !== "" && v !== DEFAULTS[pid][f]) out[pid][f] = v;
+    });
+    if (!Object.keys(out[pid]).length) delete out[pid];
+  });
+  return out;
+}
+function overridesToJs(overrides) {
+  return "window.HS_PRODUCTS = " + JSON.stringify(overrides, null, 2) + ";\n";
 }
 
 function render() {
@@ -235,8 +275,8 @@ document.addEventListener("change", function (e) {
       state[pid].img = dataUrl;
       saveState();
       var pv = document.getElementById("img-" + pid); if (pv) pv.src = dataUrl;
-      var lab = document.getElementById("file-" + pid); if (lab) lab.textContent = "已更新图片";
-      toast("图片已更新");
+      var lab = document.getElementById("file-" + pid); if (lab) lab.textContent = "已更新图片（草稿）";
+      toast("图片已更新，点“发布到线上”后生效");
     };
     img.src = reader.result;
   };
@@ -248,22 +288,14 @@ document.addEventListener("click", function (e) {
   if (!el) return;
   var pid = el.getAttribute("data-revert");
   delete state[pid];
+  delete PUBLISHED[pid];
   saveState();
   render();
-  toast("已恢复默认");
+  toast("已恢复默认，发布后生效");
 });
 
 document.getElementById("btnExport").addEventListener("click", function () {
-  var out = {};
-  Object.keys(DEFAULTS).forEach(function (pid) {
-    var s = state[pid] || {};
-    out[pid] = {};
-    ["img", "zh", "en", "why_zh", "why_en"].forEach(function (f) {
-      if (s[f] !== undefined && s[f] !== "" && s[f] !== DEFAULTS[pid][f]) out[pid][f] = s[f];
-    });
-    if (!Object.keys(out[pid]).length) delete out[pid];
-  });
-  var js = "window.HS_PRODUCTS = " + JSON.stringify(out, null, 2) + ";\n";
+  var js = overridesToJs(buildOverrides());
   var blob = new Blob([js], { type: "text/javascript;charset=utf-8" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = "products.js";
@@ -280,7 +312,7 @@ document.getElementById("importFile").addEventListener("change", function (e) {
       var m = txt.match(/\{[\s\S]*\}/);
       var obj = JSON.parse(m ? m[0] : txt);
       Object.keys(obj).forEach(function (pid) { if (DEFAULTS[pid]) { state[pid] = Object.assign(state[pid] || {}, obj[pid]); } });
-      saveState(); render(); toast("已导入");
+      saveState(); render(); toast("已导入为草稿");
     } catch (err) { toast("导入失败：文件格式不正确"); }
   };
   reader.readAsText(file);
@@ -288,12 +320,160 @@ document.getElementById("importFile").addEventListener("change", function (e) {
 });
 
 document.getElementById("btnResetAll").addEventListener("click", function () {
-  if (!confirm("确定清除本浏览器里的全部修改并恢复默认吗？")) return;
-  state = {}; saveState(); render(); toast("已恢复默认");
+  if (!confirm("确定清除全部修改并恢复默认吗？（发布后线上也会恢复默认）")) return;
+  state = {}; PUBLISHED = {}; saveState(); render(); toast("已恢复默认，发布后生效");
+});
+
+/* ---------------- GitHub 发布 ---------------- */
+function getToken() { return localStorage.getItem(TOKEN_KEY) || ""; }
+
+function b64utf8(str) {
+  var bytes = new TextEncoder().encode(str), bin = "";
+  for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+async function gh(method, path, body, token) {
+  var tk = token || getToken();
+  if (!tk) { var e0 = new Error("NO_TOKEN"); e0.code = "NO_TOKEN"; throw e0; }
+  var res = await fetch("https://api.github.com" + path, {
+    method: method,
+    headers: {
+      "Authorization": "Bearer " + tk,
+      "Accept": "application/vnd.github+json",
+      "Content-Type": "application/json"
+    },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  var text = await res.text(), data = null;
+  try { data = text ? JSON.parse(text) : null; } catch (e) {}
+  if (!res.ok) {
+    var err = new Error((data && data.message) || ("HTTP " + res.status));
+    err.status = res.status;
+    throw err;
+  }
+  return data;
+}
+
+function ghErr(err) {
+  if (!err) return "未知错误";
+  if (err.code === "NO_TOKEN") return "请先设置 GitHub Token";
+  if (err.status === 401) return "Token 无效或已过期，请重新生成";
+  if (err.status === 403) return "Token 没有写入权限（需 Contents: Read and write），或触发频率限制";
+  if (err.status === 404) return "找不到仓库或文件：请确认 Token 勾选了 langcsv2.github.io 且有 Contents 读写权限";
+  if (err.status === 409) return "文件刚被别处修改，请再点一次发布";
+  if (err.status === 422) return "提交被拒绝（内容可能为空或格式有误）";
+  return err.message || "网络错误，请检查网络后重试";
+}
+
+async function getSha(path) {
+  try {
+    var data = await gh("GET", "/repos/" + REPO + "/contents/" + path + "?ref=" + BRANCH);
+    return data && data.sha ? data.sha : null;
+  } catch (e) {
+    if (e.status === 404) return null;
+    throw e;
+  }
+}
+
+async function putFile(path, contentB64, message) {
+  for (var attempt = 0; attempt < 2; attempt++) {
+    var sha = await getSha(path);
+    var body = { message: message, content: contentB64, branch: BRANCH };
+    if (sha) body.sha = sha;
+    try {
+      return await gh("PUT", "/repos/" + REPO + "/contents/" + path, body);
+    } catch (e) {
+      if (e.status === 409 && attempt === 0) continue;
+      throw e;
+    }
+  }
+}
+
+function refreshTokenUI() {
+  var has = !!getToken();
+  document.getElementById("btnToken").textContent = has ? "Token 已设置" : "设置 Token";
+  document.getElementById("tokenState").textContent = has
+    ? "已保存 Token（只存在本机浏览器，不会写进网页代码）。"
+    : "尚未设置 Token：点右上角“设置 Token”，按上面步骤生成后粘贴到这里。";
+}
+
+document.getElementById("btnToken").addEventListener("click", function () {
+  var p = document.getElementById("tokenPanel");
+  p.style.display = p.style.display === "none" ? "block" : "none";
+  if (p.style.display === "block") document.getElementById("tokenInput").focus();
+});
+
+document.getElementById("btnSaveToken").addEventListener("click", async function () {
+  var input = document.getElementById("tokenInput");
+  var tk = input.value.trim();
+  if (!tk) { toast("请先粘贴 Token"); return; }
+  var btn = this; btn.disabled = true; btn.textContent = "验证中…";
+  try {
+    var d = await gh("GET", "/repos/" + REPO, null, tk);
+    if (d && d.permissions && d.permissions.push === false) throw new Error("这个 Token 没有该仓库的写入权限");
+    localStorage.setItem(TOKEN_KEY, tk);
+    input.value = "";
+    refreshTokenUI();
+    document.getElementById("tokenPanel").style.display = "none";
+    toast("Token 已验证并保存");
+  } catch (err) {
+    if (err && /写入权限/.test(err.message || "")) toast("这个 Token 没有该仓库的写入权限，请把 Contents 设为 Read and write");
+    else toast("验证失败：" + ghErr(err));
+  } finally { btn.disabled = false; btn.textContent = "保存并验证"; }
+});
+
+document.getElementById("btnClearToken").addEventListener("click", function () {
+  localStorage.removeItem(TOKEN_KEY);
+  refreshTokenUI();
+  toast("已清除本机保存的 Token");
+});
+
+document.getElementById("btnPublish").addEventListener("click", async function () {
+  var btn = this;
+  if (!getToken()) {
+    document.getElementById("tokenPanel").style.display = "block";
+    toast("请先设置 GitHub Token");
+    return;
+  }
+  var overrides = buildOverrides();
+  var uploads = Object.keys(state).filter(function (pid) {
+    return state[pid] && typeof state[pid].img === "string" && /^data:image\//.test(state[pid].img);
+  });
+  var oldLabel = btn.textContent;
+  btn.disabled = true; btn.textContent = uploads.length ? "上传图片 0/" + uploads.length : "发布中…";
+  try {
+    for (var i = 0; i < uploads.length; i++) {
+      var pid = uploads[i], img = state[pid].img;
+      var b64 = img.slice(img.indexOf(",") + 1);
+      btn.textContent = "上传图片 " + (i + 1) + "/" + uploads.length;
+      await putFile("assets/img/custom/" + pid + ".jpg", b64, "admin: upload " + pid);
+      overrides[pid] = overrides[pid] || {};
+      overrides[pid].img = "assets/img/custom/" + pid + ".jpg?v=" + Date.now();
+    }
+    btn.textContent = "发布中…";
+    await putFile(PRODUCTS_PATH, b64utf8(overridesToJs(overrides)), "admin: publish products");
+    PUBLISHED = overrides;
+    state = {};
+    saveState();
+    render();
+    var n = Object.keys(overrides).length;
+    document.getElementById("tip").textContent = "已发布（" + n + " 款产品有自定义内容）· GitHub Pages 正在重建，约 1–2 分钟后全站生效";
+    toast("已发布，1–2 分钟后全站生效");
+  } catch (err) {
+    toast("发布失败：" + ghErr(err));
+  } finally {
+    btn.disabled = false; btn.textContent = oldLabel;
+  }
 });
 
 render();
-document.getElementById("tip").textContent = "共 " + Object.keys(DEFAULTS).length + " 款产品 · 数据保存在浏览器本地，可随时导出为 products.js";
+refreshTokenUI();
+if (!getToken()) document.getElementById("tokenPanel").style.display = "block";
+var publishedCount = Object.keys(PUBLISHED).length;
+document.getElementById("tip").textContent = "共 " + Object.keys(DEFAULTS).length + " 款产品 · "
+  + (publishedCount ? "线上已有 " + publishedCount + " 款自定义内容" : "线上目前是默认内容")
+  + " · 草稿只保存在本机浏览器，点“发布到线上”才会更新全站";
 </script>
 </body>
 </html>
