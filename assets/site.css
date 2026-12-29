@@ -1386,3 +1386,6 @@ p,.lead,.micro,.tiny,.card p,.c-note,.c-meta dd,.kit-body p,.catcard p,.reason p
 
 /* 中文标题按标点切分为语义块，避免把「一张」「系列」这类词拆到两行 */
 .clause{display:inline-block;max-width:100%}
+
+/* 后台发布文章封面图 */
+.article .a-art img{width:100%;height:100%;object-fit:cover;display:block}

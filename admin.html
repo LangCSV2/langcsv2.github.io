@@ -5,97 +5,220 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google" content="notranslate">
 <title>后台管理 · Hueseen</title>
-<link rel="stylesheet" href="assets/site.css?v=202612292018">
+<link rel="stylesheet" href="assets/site.css?v=202612292035">
 <style>
-body{background:#f5f5f7;color:#1d1d1f;padding-bottom:60px}
-.abar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid #e8e8ed}
-.awrap{max-width:1160px;margin:0 auto;padding:0 24px}
-.abar .awrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:60px}
-.abrand{font-size:19px;font-weight:600;letter-spacing:.01em}
-.abrand span{color:#a8445f;font-weight:500;font-size:14px;margin-left:8px}
-.aacts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.abtn{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:980px;border:1px solid #d2d2d7;background:#fff;font-size:13px;color:#1d1d1f;cursor:pointer;font-weight:500}
-.abtn:hover{border-color:#a8445f;color:#a8445f}
+:root{--awine:#a8445f;--awine-d:#8a2f49;--aline:#e8e8ed;--amuted:#6e6e73;--abg:#f5f5f7}
+*{box-sizing:border-box}
+body{background:var(--abg);color:#1d1d1f;margin:0;padding:0;font-size:14px}
+.ashell{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}
+/* 侧栏 */
+.aside{position:sticky;top:0;height:100vh;background:#fff;border-right:1px solid var(--aline);display:flex;flex-direction:column;padding:22px 14px}
+.alogo{display:flex;align-items:center;gap:10px;padding:0 10px 22px;font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.03em}
+.amark{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:#2e161b;color:#edd9a8;font-size:17px;flex:none}
+.alogo small{font-family:var(--sans);font-size:11px;font-weight:500;color:var(--amuted);letter-spacing:0;margin-left:auto}
+.anav{display:grid;gap:4px}
+.anav button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:11px 13px;border-radius:11px;border:0;background:none;font-size:14px;font-weight:500;color:#424245;cursor:pointer;transition:.16s}
+.anav button:hover{background:var(--abg)}
+.anav button.on{background:var(--awine);color:#fff}
+.acount{margin-left:auto;font-size:11px;padding:1px 7px;border-radius:980px;background:var(--abg);color:var(--amuted)}
+.anav button.on .acount{background:rgba(255,255,255,.22);color:#fff}
+.adot{width:6px;height:6px;border-radius:50%;background:#e08b2b;flex:none}
+.anav button.on .adot{background:#ffd88a}
+.aside-foot{margin-top:auto;padding:16px 10px 0;border-top:1px solid var(--aline);display:grid;gap:8px;font-size:12px;color:var(--amuted)}
+.aconn{display:flex;align-items:center;gap:7px}
+.aconn i{width:7px;height:7px;border-radius:50%;background:#c7c7cc;display:inline-block}
+.aconn.ok i{background:#1a9d5c}
+.alink{color:var(--awine-d);font-weight:600;font-size:12.5px}
+/* 主区 */
+.amain{min-width:0;display:flex;flex-direction:column}
+.atop{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--aline);padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.atop h1{font-family:var(--serif);font-size:21px;margin:0;line-height:1.3}
+.atop p{margin:3px 0 0;font-size:12px;color:var(--amuted)}
+.atop-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.abtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 15px;border-radius:980px;border:1px solid #d2d2d7;background:#fff;font-size:13px;color:#1d1d1f;cursor:pointer;font-weight:500;line-height:1.2;white-space:nowrap;transition:.16s}
+.abtn:hover{border-color:var(--awine);color:var(--awine)}
 .abtn:disabled{opacity:.55;cursor:default}
-.abtn-primary{background:#a8445f;border-color:#a8445f;color:#fff}
-.abtn-primary:hover{background:#8a2f49;border-color:#8a2f49;color:#fff}
+.abtn-primary{background:var(--awine);border-color:var(--awine);color:#fff}
+.abtn-primary:hover{background:var(--awine-d);border-color:var(--awine-d);color:#fff}
 .abtn-danger{color:#c0392b;border-color:#f0d2ce}
-.anote{background:#fff;border:1px solid #e8e8ed;border-radius:20px;padding:18px 22px;margin:22px 0;font-size:13px;color:#424245;line-height:1.8}
-.anote b{color:#1d1d1f}
-.anote code{background:#f5f5f7;border-radius:6px;padding:1px 6px;font-size:12px}
-.agrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.acard{background:#fff;border:1px solid #e8e8ed;border-radius:22px;padding:18px;display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:start}
-.acard .aimg{aspect-ratio:1/1;border:1px solid #e8e8ed;border-radius:16px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
-.acard .aimg img{width:100%;height:100%;object-fit:cover;display:block}
+.abtn-sm{padding:6px 12px;font-size:12px}
+.acontent{padding:22px 28px 60px;max-width:1320px;width:100%;margin:0 auto}
+.apanel[hidden]{display:none}
+.atoolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.chip{border:1px solid #d2d2d7;background:#fff;border-radius:980px;padding:6px 14px;font-size:12.5px;color:#424245;cursor:pointer}
+.chip.on{background:#1d1d1f;border-color:#1d1d1f;color:#fff}
+.asearch{border:1px solid #d2d2d7;border-radius:980px;padding:7px 14px;font-size:13px;min-width:180px;background:#fff}
+.asearch:focus{outline:none;border-color:var(--awine)}
+.astat{margin-left:auto;font-size:12px;color:var(--amuted)}
+.agrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.acard{background:#fff;border:1px solid var(--aline);border-radius:20px;padding:18px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:start}
+.acard .aimg{aspect-ratio:1/1;border:1px solid var(--aline);border-radius:14px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
+.acard .aimg img{width:100%;height:100%;object-fit:contain;display:block}
 .acard .afields{display:grid;gap:9px;min-width:0}
-.acard label{font-size:11px;font-weight:700;letter-spacing:.06em;color:#6e6e73;text-transform:uppercase;display:block;margin-bottom:4px}
-.acard input[type=text],.acard textarea{width:100%;border:1px solid #d2d2d7;border-radius:10px;padding:9px 11px;font-size:13px;font-family:inherit;background:#fff;color:#1d1d1f}
-.acard textarea{resize:vertical;min-height:62px;line-height:1.6}
-.acard input:focus,.acard textarea:focus{outline:none;border-color:#a8445f;box-shadow:0 0 0 3px rgba(168,68,95,.12)}
+.acard label{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--amuted);display:block;margin-bottom:4px}
+.acard input[type=text],.acard textarea,.acard input[type=date],.tok{width:100%;border:1px solid #d2d2d7;border-radius:10px;padding:9px 11px;font-size:13px;font-family:inherit;background:#fff;color:#1d1d1f}
+.acard textarea{resize:vertical;min-height:60px;line-height:1.65}
+.acard input:focus,.acard textarea:focus,.tok:focus{outline:none;border-color:var(--awine);box-shadow:0 0 0 3px rgba(168,68,95,.11)}
 .acard .arow{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .acard .afoot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:2px}
-.acard .afoot .abtn{padding:6px 12px;font-size:12px}
-.acard .file{font-size:12px;color:#6e6e73}
-.acard .pid{font-size:11px;color:#86868b;letter-spacing:.04em}
-.atip{font-size:12px;color:#6e6e73;margin-top:8px}
-.atoast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#1d1d1f;color:#fff;padding:10px 18px;border-radius:980px;font-size:13px;opacity:0;transition:.25s;z-index:50;pointer-events:none}
+.acard .pid{font-size:11px;color:#86868b;letter-spacing:.03em;text-align:center;margin-top:8px;word-break:break-all}
+.badge-draft{display:inline-block;font-size:11px;padding:2px 8px;border-radius:980px;background:#fdf0dc;color:#8a5a15;font-weight:600}
+.badge-live{display:inline-block;font-size:11px;padding:2px 8px;border-radius:980px;background:#e7f6ee;color:#187a4b;font-weight:600}
+.anote{background:#fff;border:1px solid var(--aline);border-radius:18px;padding:16px 20px;margin-bottom:16px;font-size:13px;color:#424245;line-height:1.8}
+.anote b{color:#1d1d1f}
+.anote code{background:var(--abg);border-radius:6px;padding:1px 6px;font-size:12px}
+.aempty{background:#fff;border:1px dashed #d2d2d7;border-radius:20px;padding:48px 24px;text-align:center;color:var(--amuted)}
+.aempty b{display:block;color:#1d1d1f;font-size:15px;margin-bottom:6px}
+.aentry{background:#fff;border:1px solid var(--aline);border-radius:18px;padding:18px 20px;margin-bottom:12px}
+.aentry .ae-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.aentry .ae-head b{font-size:15px}
+.aentry .ae-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aentry .ae-grid>div{min-width:0}
+.aentry textarea{min-height:82px}
+.aentry .ae-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.acover{width:76px;height:46px;border-radius:8px;border:1px solid var(--aline);object-fit:cover;background:#f5f5f7}
+.atoast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#1d1d1f;color:#fff;padding:10px 18px;border-radius:980px;font-size:13px;opacity:0;transition:.25s;z-index:120;pointer-events:none;max-width:90vw;text-align:center}
 .atoast.show{opacity:1;transform:translate(-50%,0)}
-.tok{flex:1;min-width:220px;border:1px solid #d2d2d7;border-radius:10px;padding:9px 11px;font-size:13px;font-family:inherit}
-.tok:focus{outline:none;border-color:#a8445f;box-shadow:0 0 0 3px rgba(168,68,95,.12)}
-@media (max-width:900px){.agrid{grid-template-columns:1fr}.acard{grid-template-columns:120px 1fr}}
-@media (max-width:600px){.acard{grid-template-columns:1fr}.acard .arow{grid-template-columns:1fr}.abar .awrap{height:auto;padding:10px 24px;flex-wrap:wrap}}
+@media (max-width:1080px){.agrid{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .ashell{grid-template-columns:1fr}
+  .aside{position:static;height:auto;padding:14px 16px;border-right:0;border-bottom:1px solid var(--aline)}
+  .alogo{padding-bottom:12px}
+  .anav{grid-template-columns:repeat(2,1fr)}
+  .aside-foot{display:none}
+  .atop{padding:12px 16px}
+  .acontent{padding:16px}
+  .acard{grid-template-columns:1fr}
+  .acard .aimg{max-width:150px}
+  .aentry .ae-grid{grid-template-columns:1fr}
+  .astat{margin-left:0;width:100%}
+}
 </style>
 </head>
 <body>
-<header class="abar">
-  <div class="awrap">
-    <div class="abrand">Hueseen <span>后台管理 · 产品与图片</span></div>
-    <div class="aacts">
-      <a class="abtn" href="index.html">查看网站</a>
-      <label class="abtn" style="margin:0">导入 JSON<input type="file" id="importFile" accept=".json,.js,application/json" style="display:none"></label>
-      <button class="abtn" id="btnExport" type="button">导出 products.js</button>
-      <button class="abtn" id="btnToken" type="button">设置 Token</button>
-      <button class="abtn abtn-danger" id="btnResetAll" type="button">恢复默认</button>
-      <button class="abtn abtn-primary" id="btnPublish" type="button">发布到线上</button>
+<div class="ashell">
+  <aside class="aside">
+    <div class="alogo"><span class="amark">H</span> Hueseen <small>后台</small></div>
+    <nav class="anav" id="anav">
+      <button type="button" data-tab="products" class="on">产品与图片 <span class="acount" id="cnt-products">11</span></button>
+      <button type="button" data-tab="trends">趋势与笔记 <span class="acount" id="cnt-trends">0</span></button>
+      <button type="button" data-tab="faqs">常见问题 <span class="acount" id="cnt-faqs">0</span></button>
+      <button type="button" data-tab="settings">发布设置</button>
+    </nav>
+    <div class="aside-foot">
+      <div class="aconn" id="connState"><i></i><span>Token 未设置</span></div>
+      <a class="alink" href="index.html">查看网站 ↗</a>
     </div>
-  </div>
-</header>
+  </aside>
 
-<main class="awrap">
-  <div class="anote">
-    <b>使用说明：</b>修改名称、推荐理由或上传图片后先存为<b>草稿</b>（只在这台设备的浏览器里），不影响线上访客。
-    改完点右上角 <b>发布到线上</b>：后台通过 GitHub API 直接更新仓库的 <code>assets/products.js</code>（新图片会上传到 <code>assets/img/custom/</code>），约 1–2 分钟后全站生效，换手机、换电脑改也一样。
-    首次使用请先点 <b>设置 Token</b> 填入一个有该仓库写权限的 GitHub Token（只存在你本机浏览器，不会写进网页代码）。也可以继续用 <b>导出 products.js</b> 手动发布。图片上传会自动压缩到 900px 以内的 JPG。
+  <div class="amain">
+    <header class="atop">
+      <div><h1 id="atitle">产品与图片</h1><p id="asub">修改产品名称、推荐理由与图片</p></div>
+      <div class="atop-acts">
+        <button class="abtn" id="btnExport" type="button">导出本栏目</button>
+        <label class="abtn" style="margin:0">导入 JSON<input type="file" id="importFile" accept=".json,.js,application/json" style="display:none"></label>
+        <button class="abtn" id="btnPublishOne" type="button">发布本栏目</button>
+        <button class="abtn abtn-primary" id="btnPublishAll" type="button">全部发布</button>
+      </div>
+    </header>
+
+    <main class="acontent">
+      <!-- 产品与图片 -->
+      <section class="apanel" id="tab-products">
+        <div class="atoolbar">
+          <button class="chip on" type="button" data-cat="全部">全部</button>
+          <button class="chip" type="button" data-cat="唇妆">唇妆</button>
+          <button class="chip" type="button" data-cat="眼妆">眼妆</button>
+          <button class="chip" type="button" data-cat="底妆">底妆</button>
+          <input class="asearch" id="pSearch" type="search" placeholder="搜索产品名 / ID">
+          <span class="astat" id="pStat"></span>
+        </div>
+        <div class="agrid" id="plist"></div>
+      </section>
+
+      <!-- 趋势与笔记 -->
+      <section class="apanel" id="tab-trends" hidden>
+        <div class="anote">
+          <b>在这里发布「趋势与笔记」文章。</b>点「新增文章」填写中英文标题、摘要与正文，可上传封面图；发布后文章会出现在 <a href="trends/index.html" style="color:var(--awine-d);font-weight:600">趋势与笔记</a> 页面，点击「阅读」即可查看全文。封面图会自动压缩到 900px 以内的 JPG。
+        </div>
+        <div class="atoolbar">
+          <button class="abtn abtn-primary" id="btnAddTrend" type="button">＋ 新增文章</button>
+          <span class="astat" id="tStat"></span>
+        </div>
+        <div id="tlist"></div>
+      </section>
+
+      <!-- 常见问题 -->
+      <section class="apanel" id="tab-faqs" hidden>
+        <div class="anote">
+          <b>在这里发布「常见问题」。</b>点「新增问题」填写中英文问答，发布后会出现在 <a href="faq.html" style="color:var(--awine-d);font-weight:600">常见问题</a> 页面底部的「更多问题」分组，并支持中英文切换。
+        </div>
+        <div class="atoolbar">
+          <button class="abtn abtn-primary" id="btnAddFaq" type="button">＋ 新增问题</button>
+          <span class="astat" id="fStat"></span>
+        </div>
+        <div id="flist"></div>
+      </section>
+
+      <!-- 发布设置 -->
+      <section class="apanel" id="tab-settings" hidden>
+        <div class="anote">
+          <b>分类发布说明：</b>三个栏目各自独立保存草稿、独立发布，互不影响。
+          <code>产品与图片</code> 更新 <code>assets/products.js</code>；<code>趋势与笔记</code> 更新 <code>assets/trends.js</code>；<code>常见问题</code> 更新 <code>assets/faqs.js</code>。
+          新上传的图片统一放到 <code>assets/img/custom/</code>。发布通过 GitHub API 直接提交到仓库，约 1–2 分钟后全站生效。
+        </div>
+        <div class="anote" id="tokenPanel">
+          <b>GitHub Token</b>
+          <div style="margin:8px 0 10px">生成方式：GitHub 头像 → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>；
+            <b>Repository access</b> 选 <code>Only select repositories</code> 并勾选 <code>langcsv2.github.io</code>；<b>Repository permissions → Contents</b> 设为 <code>Read and write</code>。</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input type="password" id="tokenInput" class="tok" style="flex:1;min-width:220px" placeholder="github_pat_… 或 ghp_…" autocomplete="off">
+            <button class="abtn abtn-primary" id="btnSaveToken" type="button">保存并验证</button>
+            <button class="abtn" id="btnClearToken" type="button">清除 Token</button>
+            <button class="abtn" id="btnCopyToken" type="button">复制 Token</button>
+          </div>
+          <div id="tokenState" style="margin-top:8px;font-size:12px;color:var(--amuted)"></div>
+        </div>
+        <div class="anote">
+          <b>数据维护</b>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+            <button class="abtn abtn-danger" id="btnResetProducts" type="button">恢复产品默认</button>
+            <button class="abtn abtn-danger" id="btnClearTrends" type="button">清空趋势草稿</button>
+            <button class="abtn abtn-danger" id="btnClearFaqs" type="button">清空问题草稿</button>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
-  <div class="anote" id="tokenPanel" style="display:none">
-    <b>设置 GitHub Token</b>
-    <div style="margin:8px 0 10px">在 GitHub 生成一个只对这个仓库有写权限的 Token：头像 → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>；
-      <b>Repository access</b> 选 <code>Only select repositories</code> 并勾选 <code>langcsv2.github.io</code>；<b>Repository permissions → Contents</b> 设为 <code>Read and write</code>。生成后粘贴到下面。</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-      <input type="password" id="tokenInput" class="tok" placeholder="github_pat_… 或 ghp_…" autocomplete="off">
-      <button class="abtn abtn-primary" id="btnSaveToken" type="button">保存并验证</button>
-      <button class="abtn" id="btnClearToken" type="button">清除 Token</button>
-      <button class="abtn" id="btnCopyToken" type="button">复制 Token</button>
-    </div>
-    <div id="tokenState" style="margin-top:8px;font-size:12px;color:#6e6e73"></div>
-  </div>
-  <div class="agrid" id="plist"></div>
-  <div class="atip" id="tip"></div>
-</main>
+</div>
 <div class="atoast" id="toast"></div>
 
 <script src="assets/products.js"></script>
+<script src="assets/trends.js"></script>
+<script src="assets/faqs.js"></script>
 <script>
 var REPO = "LangCSV2/langcsv2.github.io";
 var BRANCH = "main";
-var PRODUCTS_PATH = "assets/products.js";
 var TOKEN_KEY = "hs-admin-gh-token";
-var LS_KEY = "hs-admin-products";
-var PUBLISHED = window.HS_PRODUCTS || {};
-var state = {};
-try { state = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch (e) { state = {}; }
+var LS_PRODUCTS = "hs-admin-products";
+var LS_TRENDS = "hs-admin-trends";
+var LS_FAQS = "hs-admin-faqs";
+var PUB_PRODUCTS = window.HS_PRODUCTS || {};
+var PUB_TRENDS = Array.isArray(window.HS_TRENDS) ? window.HS_TRENDS : [];
+var PUB_FAQS = Array.isArray(window.HS_FAQS) ? window.HS_FAQS : [];
+var state = {}, trends = [], faqs = [];
+var activeTab = "products", pCat = "全部";
 
-/* 一次性导入：地址栏带 #gh_token=… 时写入本机存储，并立刻从地址栏清除（hash 不会发给服务器） */
+function load(key, fallback) {
+  try { var v = JSON.parse(localStorage.getItem(key) || ""); return v || fallback; } catch (e) { return fallback; }
+}
+state = load(LS_PRODUCTS, {});
+trends = load(LS_TRENDS, JSON.parse(JSON.stringify(PUB_TRENDS)));
+faqs = load(LS_FAQS, JSON.parse(JSON.stringify(PUB_FAQS)));
+if (!Array.isArray(trends)) trends = [];
+if (!Array.isArray(faqs)) faqs = [];
+
+/* 一次性 token 导入：#gh_token=… 写入本机存储并清除地址栏 */
 (function () {
   var m = (location.hash || "").match(/gh_token=([^&]+)/);
   if (!m) return;
@@ -105,90 +228,57 @@ try { state = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch (e) { st
 
 var DEFAULTS = {
   "veil-gloss": {
-    "en": "Veil Lip Gloss",
-    "zh": "丝绒唇釉",
-    "cat": "唇妆",
-    "img": "assets/img/veil-gloss.webp",
+    "en": "Veil Lip Gloss", "zh": "丝绒唇釉", "cat": "唇妆", "img": "assets/img/veil-gloss.webp",
     "why_en": "A gloss that holds light without pulling the lip. The film sets in seconds, so the edge stays where you put it — the easiest first product for a lip line, and the one that photographs best.",
     "why_zh": "挂光不拉丝的一支唇釉。成膜快，边缘落在你画的位置——唇妆线里最容易先跑起来，也最上镜的一款。"
   },
   "matte-stick": {
-    "en": "Weightless Matte Lipstick",
-    "zh": "轻雾口红",
-    "cat": "唇妆",
-    "img": "assets/img/matte-stick.webp",
+    "en": "Weightless Matte Lipstick", "zh": "轻雾口红", "cat": "唇妆", "img": "assets/img/matte-stick.webp",
     "why_en": "A matte bullet that doesn't announce itself as dry. The case is weighted so the cap closes with a solid click — the detail that makes a private label read as a brand.",
     "why_zh": "哑而不干的一支。管身做了配重，合盖有实心一声——贴牌产品看起来像品牌，就差这个细节。"
   },
   "fine-liner": {
-    "en": "Fine Line Lip Pencil",
-    "zh": "细芯唇线笔",
-    "cat": "唇妆",
-    "img": "assets/img/fine-liner.webp",
+    "en": "Fine Line Lip Pencil", "zh": "细芯唇线笔", "cat": "唇妆", "img": "assets/img/fine-liner.webp",
     "why_en": "A firm core that holds an edge and sharpens clean. The cheapest item in the line, and the one that makes the other two look finished.",
     "why_zh": "笔芯挺、边缘稳、削得干净。整条线里最便宜的一支，也是让另外两支看起来完整的那一支。"
   },
   "cloud-mud": {
-    "en": "Cloud Lip Mud",
-    "zh": "云绒唇泥",
-    "cat": "唇妆",
-    "img": "assets/img/cloud-mud.webp",
+    "en": "Cloud Lip Mud", "zh": "云绒唇泥", "cat": "唇妆", "img": "assets/img/cloud-mud.webp",
     "why_en": "A whipped body that presses into the lip and blurs the line. Sold on texture as much as shade — the format that carries a look on camera.",
     "why_zh": "慕斯质地压进唇面，边缘自然糊开。卖点是质地，不只是色号——镜头里最吃这一款。"
   },
   "nine-pan": {
-    "en": "Nine-Pan Eye Palette",
-    "zh": "九色眼影盘",
-    "cat": "眼妆",
-    "img": "assets/img/nine-pan.webp",
+    "en": "Nine-Pan Eye Palette", "zh": "九色眼影盘", "cat": "眼妆", "img": "assets/img/nine-pan.webp",
     "why_en": "Three mattes, three pearls, three metallics — a full look in one case, arranged in rows so the customer doesn't have to think. The palette that carries a first eye line.",
     "why_zh": "三哑光、三珠光、三金属，一盘出一整套妆。按行排好，客人不用想。眼妆线第一盘就靠它。"
   },
   "six-pan": {
-    "en": "Six-Pan Eye Palette",
-    "zh": "六色眼影盘",
-    "cat": "眼妆",
-    "img": "assets/img/six-pan.webp",
+    "en": "Six-Pan Eye Palette", "zh": "六色眼影盘", "cat": "眼妆", "img": "assets/img/six-pan.webp",
     "why_en": "A slim case built for travel and for a first purchase. Two rows, two looks — the size that fits a shelf without asking for space.",
     "why_zh": "为旅行与首购做的薄盘。两行两套妆，货架上不占地方。"
   },
   "single-shadow": {
-    "en": "Single Shadow",
-    "zh": "单色眼影",
-    "cat": "眼妆",
-    "img": "assets/img/single-shadow.webp",
+    "en": "Single Shadow", "zh": "单色眼影", "cat": "眼妆", "img": "assets/img/single-shadow.webp",
     "why_en": "One pan, one shade, repeat purchase. Sold beside the palette for customers who use one colour faster than the rest.",
     "why_zh": "一格一色，靠复购。摆在盘装旁边，卖给那些某一格用得特别快的人。"
   },
   "satin-cushion": {
-    "en": "Satin Cushion",
-    "zh": "缎光气垫",
-    "cat": "底妆",
-    "img": "assets/img/satin-cushion.webp",
+    "en": "Satin Cushion", "zh": "缎光气垫", "cat": "底妆", "img": "assets/img/satin-cushion.webp",
     "why_en": "A sealed cushion that keeps the fluid from drying out, with a refill that doubles the shelf life. The fastest base to demonstrate on a counter.",
     "why_zh": "密封内芯不让料体干掉，配替换芯，货架期翻倍。柜台上一按就能演示的底妆。"
   },
   "pressed-powder": {
-    "en": "Pressed Powder",
-    "zh": "定妆粉饼",
-    "cat": "底妆",
-    "img": "assets/img/pressed-powder.webp",
+    "en": "Pressed Powder", "zh": "定妆粉饼", "cat": "底妆", "img": "assets/img/pressed-powder.webp",
     "why_en": "A compact with a mirror and a sponge, built for touch-ups outside the house. Refillable, so the case keeps selling after the first pan.",
     "why_zh": "带镜带扑的压盘，为出门补妆做。可换芯，第一盘用完壳还在卖。"
   },
   "fluid-foundation": {
-    "en": "Fluid Foundation",
-    "zh": "柔焦粉底液",
-    "cat": "底妆",
-    "img": "assets/img/fluid-foundation.webp",
+    "en": "Fluid Foundation", "zh": "柔焦粉底液", "cat": "底妆", "img": "assets/img/fluid-foundation.webp",
     "why_en": "A fluid built for a range, not a hero shade. Six depths and three undertones from one base, so the shelf reads as a system rather than a guess.",
     "why_zh": "为整条色阶而做的料体，不靠一个主推色。同一基底做六个深浅、三种色调，货架看起来是一套系统，而不是猜出来的。"
   },
   "cream-blush": {
-    "en": "Cream Blush",
-    "zh": "慕斯腮红",
-    "cat": "底妆",
-    "img": "assets/img/cream-blush.webp",
+    "en": "Cream Blush", "zh": "慕斯腮红", "cat": "底妆", "img": "assets/img/cream-blush.webp",
     "why_en": "A cream that melts into the base without a powder edge, cut to the same card as the lip line. One shade that ties two categories together.",
     "why_zh": "融进底妆，没有粉感边，与唇妆同卡配色。一个色号，把两个品类系在一起。"
   }
@@ -197,19 +287,18 @@ var DEFAULTS = {
 function toast(msg) {
   var t = document.getElementById("toast");
   t.textContent = msg; t.classList.add("show");
-  clearTimeout(t._tm); t._tm = setTimeout(function () { t.classList.remove("show"); }, 2200);
+  clearTimeout(t._tm); t._tm = setTimeout(function () { t.classList.remove("show"); }, 2600);
 }
-function saveState() {
-  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { toast("保存失败：图片过大，请压缩后重试"); }
+function save(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { toast("保存失败：本地存储空间不足，请压缩图片后重试"); }
 }
 function esc(s) {
-  return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
-    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
   });
 }
-/* 草稿 > 已发布 > 默认 */
 function current(pid, field) {
-  var s = state[pid] || {}, p = PUBLISHED[pid] || {}, d = DEFAULTS[pid];
+  var s = state[pid] || {}, p = PUB_PRODUCTS[pid] || {}, d = DEFAULTS[pid];
   if (s[field] !== undefined && s[field] !== "") return s[field];
   if (p[field] !== undefined && p[field] !== "") return p[field];
   return d[field];
@@ -226,51 +315,160 @@ function buildOverrides() {
   });
   return out;
 }
-function overridesToJs(overrides) {
-  return "window.HS_PRODUCTS = " + JSON.stringify(overrides, null, 2) + ";\n";
+function toJs(varName, data) {
+  return "window." + varName + " = " + JSON.stringify(data, null, 2) + ";\n";
+}
+function cleanItem(item, fields, idField) {
+  var o = {};
+  fields.forEach(function (f) { o[f] = item[f] === undefined ? "" : item[f]; });
+  o[idField] = item[idField];
+  return o;
+}
+function trendsPayload() {
+  return trends.map(function (it) {
+    return cleanItem(it, ["cat", "cat_en", "title_zh", "title_en", "summary_zh", "summary_en", "body_zh", "body_en", "cover", "date"], "id");
+  });
+}
+function faqsPayload() {
+  return faqs.map(function (it) { return cleanItem(it, ["q_zh", "q_en", "a_zh", "a_en", "date"], "id"); });
+}
+function isDirty(tab) {
+  if (tab === "products") return JSON.stringify(buildOverrides()) !== JSON.stringify(PUB_PRODUCTS || {});
+  if (tab === "trends") return JSON.stringify(trendsPayload()) !== JSON.stringify(PUB_TRENDS || []);
+  if (tab === "faqs") return JSON.stringify(faqsPayload()) !== JSON.stringify(PUB_FAQS || []);
+  return false;
+}
+function dirtyBadge(tab) {
+  return isDirty(tab) ? '<span class="badge-draft">有未发布草稿</span>' : '<span class="badge-live">已与线上一致</span>';
 }
 
-function render() {
+/* ---------------- 渲染 ---------------- */
+function renderProducts() {
   var box = document.getElementById("plist");
-  box.innerHTML = Object.keys(DEFAULTS).map(function (pid) {
+  var pids = Object.keys(DEFAULTS).filter(function (pid) {
     var d = DEFAULTS[pid];
-    var img = current(pid, "img");
+    if (pCat !== "全部" && d.cat !== pCat) return false;
+    var q = (document.getElementById("pSearch").value || "").trim().toLowerCase();
+    if (q && (d.zh + " " + d.en + " " + pid).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  document.getElementById("pStat").innerHTML = "显示 " + pids.length + "/" + Object.keys(DEFAULTS).length + " 款 · " + dirtyBadge("products");
+  box.innerHTML = pids.map(function (pid) {
+    var d = DEFAULTS[pid], img = current(pid, "img");
     return '<div class="acard" data-card="' + pid + '">'
       + '<div><div class="aimg"><img id="img-' + pid + '" src="' + esc(img) + '" alt=""></div>'
-      + '<div class="pid" style="margin-top:8px;text-align:center">' + pid + ' · ' + esc(d.cat) + '</div></div>'
+      + '<div class="pid">' + pid + ' · ' + esc(d.cat) + '</div></div>'
       + '<div class="afields">'
-      + '<div class="arow"><div><label>中文名</label><input type="text" data-f="zh" value="' + esc(current(pid, "zh")) + '"></div>'
-      + '<div><label>English name</label><input type="text" data-f="en" value="' + esc(current(pid, "en")) + '"></div></div>'
-      + '<div><label>推荐理由（中文）</label><textarea data-f="why_zh">' + esc(current(pid, "why_zh")) + '</textarea></div>'
-      + '<div><label>Why we recommend it (English)</label><textarea data-f="why_en">' + esc(current(pid, "why_en")) + '</textarea></div>'
-      + '<div class="afoot"><label class="abtn" style="margin:0">更换图片<input type="file" accept="image/*" data-file="' + pid + '" style="display:none"></label>'
-      + '<button class="abtn" type="button" data-revert="' + pid + '">恢复此产品默认</button>'
-      + '<span class="file" id="file-' + pid + '"></span></div>'
+      + '<div class="arow"><div><label>中文名</label><input type="text" data-f="zh" data-kind="p" value="' + esc(current(pid, "zh")) + '"></div>'
+      + '<div><label>English name</label><input type="text" data-f="en" data-kind="p" value="' + esc(current(pid, "en")) + '"></div></div>'
+      + '<div><label>推荐理由（中文）</label><textarea data-f="why_zh" data-kind="p">' + esc(current(pid, "why_zh")) + '</textarea></div>'
+      + '<div><label>Why we recommend it (English)</label><textarea data-f="why_en" data-kind="p">' + esc(current(pid, "why_en")) + '</textarea></div>'
+      + '<div class="afoot"><label class="abtn abtn-sm" style="margin:0">更换图片<input type="file" accept="image/*" data-file="' + pid + '" style="display:none"></label>'
+      + '<button class="abtn abtn-sm" type="button" data-revert="' + pid + '">恢复此产品默认</button>'
+      + '<span class="file" id="file-' + pid + '" style="font-size:12px;color:#6e6e73"></span></div>'
+      + '</div></div>';
+  }).join("") || '<div class="aempty" style="grid-column:1/-1"><b>没有匹配的产品</b>换个关键词或分类试试</div>';
+}
+
+function renderTrends() {
+  document.getElementById("cnt-trends").textContent = trends.length;
+  document.getElementById("tStat").innerHTML = "共 " + trends.length + " 篇 · " + dirtyBadge("trends");
+  var box = document.getElementById("tlist");
+  if (!trends.length) {
+    box.innerHTML = '<div class="aempty"><b>还没有自定义文章</b>点「＋ 新增文章」写一篇，发布后会出现在「趋势与笔记」页</div>';
+    return;
+  }
+  box.innerHTML = trends.map(function (it, i) {
+    return '<div class="aentry" data-trend="' + i + '">'
+      + '<div class="ae-head"><b>文章 ' + (i + 1) + '</b>'
+      + (it.id ? '<span class="pid" style="margin:0">' + esc(it.id) + '</span>' : '')
+      + (it.cover ? '<img class="acover" src="' + esc(it.cover) + '" alt="">' : '')
+      + '<button class="abtn abtn-sm abtn-danger" type="button" data-del-trend="' + i + '" style="margin-left:auto">删除</button></div>'
+      + '<div class="ae-grid">'
+      + '<div><label>分类标签（中文）</label><input type="text" data-tf="cat" value="' + esc(it.cat) + '" placeholder="唇妆 / 眼妆 / 底妆"></div>'
+      + '<div><label>Category (English)</label><input type="text" data-tf="cat_en" value="' + esc(it.cat_en) + '" placeholder="Lip Makeup"></div>'
+      + '<div><label>标题（中文）</label><input type="text" data-tf="title_zh" value="' + esc(it.title_zh) + '" placeholder="例：换季之前，一张色卡该回答什么"></div>'
+      + '<div><label>Title (English)</label><input type="text" data-tf="title_en" value="' + esc(it.title_en) + '"></div>'
+      + '<div><label>摘要（中文）</label><textarea data-tf="summary_zh" style="min-height:56px">' + esc(it.summary_zh) + '</textarea></div>'
+      + '<div><label>Summary (English)</label><textarea data-tf="summary_en" style="min-height:56px">' + esc(it.summary_en) + '</textarea></div>'
+      + '<div><label>正文（中文，空行分段）</label><textarea data-tf="body_zh">' + esc(it.body_zh) + '</textarea></div>'
+      + '<div><label>Body (English)</label><textarea data-tf="body_en">' + esc(it.body_en) + '</textarea></div>'
+      + '</div>'
+      + '<div class="ae-foot"><label class="abtn abtn-sm" style="margin:0">上传封面图<input type="file" accept="image/*" data-tcover="' + i + '" style="display:none"></label>'
+      + '<input type="date" data-tf="date" value="' + esc(it.date) + '" style="width:auto">'
+      + '<span style="font-size:12px;color:#6e6e73">封面图可选，不传则自动按分类生成色卡封面</span></div>'
+      + '</div>';
+  }).join("");
+}
+
+function renderFaqs() {
+  document.getElementById("cnt-faqs").textContent = faqs.length;
+  document.getElementById("fStat").innerHTML = "共 " + faqs.length + " 条 · " + dirtyBadge("faqs");
+  var box = document.getElementById("flist");
+  if (!faqs.length) {
+    box.innerHTML = '<div class="aempty"><b>还没有自定义问题</b>点「＋ 新增问题」添加，发布后会出现在「常见问题」页</div>';
+    return;
+  }
+  box.innerHTML = faqs.map(function (it, i) {
+    return '<div class="aentry" data-faq="' + i + '">'
+      + '<div class="ae-head"><b>问题 ' + (i + 1) + '</b>'
+      + '<button class="abtn abtn-sm abtn-danger" type="button" data-del-faq="' + i + '" style="margin-left:auto">删除</button></div>'
+      + '<div class="ae-grid">'
+      + '<div><label>问题（中文）</label><input type="text" data-ff="q_zh" value="' + esc(it.q_zh) + '" placeholder="例：第一批订多少？"></div>'
+      + '<div><label>Question (English)</label><input type="text" data-ff="q_en" value="' + esc(it.q_en) + '"></div>'
+      + '<div><label>回答（中文）</label><textarea data-ff="a_zh">' + esc(it.a_zh) + '</textarea></div>'
+      + '<div><label>Answer (English)</label><textarea data-ff="a_en">' + esc(it.a_en) + '</textarea></div>'
       + '</div></div>';
   }).join("");
 }
 
-function setField(pid, f, val) {
-  state[pid] = state[pid] || {};
-  state[pid][f] = val;
-  saveState();
+var TITLES = {
+  products: ["产品与图片", "修改产品名称、推荐理由与图片"],
+  trends: ["趋势与笔记", "发布自定义文章，展示在趋势与笔记页"],
+  faqs: ["常见问题", "发布自定义问答，展示在常见问题页"],
+  settings: ["发布设置", "GitHub Token 与数据维护"]
+};
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll("#anav button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === tab); });
+  document.querySelectorAll(".apanel").forEach(function (p) { p.hidden = p.id !== "tab-" + tab; });
+  document.getElementById("atitle").textContent = TITLES[tab][0];
+  document.getElementById("asub").textContent = TITLES[tab][1];
+  document.getElementById("btnExport").style.display = tab === "settings" ? "none" : "";
+  document.getElementById("importFile").parentElement.style.display = tab === "products" ? "" : "none";
+  document.getElementById("btnPublishOne").textContent = tab === "products" ? "发布产品" : tab === "trends" ? "发布趋势文章" : tab === "faqs" ? "发布常见问题" : "发布本栏目";
+  document.getElementById("btnPublishOne").disabled = tab === "settings";
+  renderStatus();
+}
+function renderStatus() {
+  document.getElementById("pStat").innerHTML = document.getElementById("pStat").innerHTML.replace(/<span class="badge-(draft|live)">.*?<\/span>/, dirtyBadge("products"));
+  document.getElementById("tStat").innerHTML = "共 " + trends.length + " 篇 · " + dirtyBadge("trends");
+  document.getElementById("fStat").innerHTML = "共 " + faqs.length + " 条 · " + dirtyBadge("faqs");
+  document.querySelectorAll("#anav button").forEach(function (b) {
+    var t = b.getAttribute("data-tab"), dot = b.querySelector(".adot");
+    if (dot) dot.remove();
+    if (t !== "settings" && isDirty(t)) {
+      var s = document.createElement("span"); s.className = "adot"; s.title = "有未发布草稿";
+      b.appendChild(s);
+    }
+  });
 }
 
-document.addEventListener("input", function (e) {
-  var el = e.target;
-  if (!el || !el.getAttribute) return;
-  var f = el.getAttribute("data-f");
-  if (!f) return;
-  var card = el.closest(".acard"); if (!card) return;
-  setField(card.getAttribute("data-card"), f, el.value);
+/* ---------------- 交互 ---------------- */
+document.getElementById("anav").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-tab]"); if (b) switchTab(b.getAttribute("data-tab"));
 });
+document.querySelectorAll("[data-cat]").forEach(function (c) {
+  c.addEventListener("click", function () {
+    pCat = c.getAttribute("data-cat");
+    document.querySelectorAll("[data-cat]").forEach(function (x) { x.classList.toggle("on", x === c); });
+    renderProducts();
+  });
+});
+document.getElementById("pSearch").addEventListener("input", renderProducts);
 
-document.addEventListener("change", function (e) {
-  var el = e.target;
-  if (!el || el.getAttribute("data-file") === null) return;
-  var pid = el.getAttribute("data-file");
-  var file = el.files && el.files[0];
-  if (!file) return;
+/* 图片压缩为 900px 以内 JPG */
+function compressImage(file, cb) {
   var reader = new FileReader();
   reader.onload = function () {
     var img = new Image();
@@ -279,221 +477,303 @@ document.addEventListener("change", function (e) {
       if (Math.max(w, h) > max) { var r = max / Math.max(w, h); w = Math.round(w * r); h = Math.round(h * r); }
       var c = document.createElement("canvas"); c.width = w; c.height = h;
       var ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
-      var dataUrl = c.toDataURL("image/jpeg", 0.84);
-      state[pid] = state[pid] || {};
-      state[pid].img = dataUrl;
-      saveState();
-      var pv = document.getElementById("img-" + pid); if (pv) pv.src = dataUrl;
-      var lab = document.getElementById("file-" + pid); if (lab) lab.textContent = "已更新图片（草稿）";
-      toast("图片已更新，点“发布到线上”后生效");
+      cb(c.toDataURL("image/jpeg", 0.84));
     };
     img.src = reader.result;
   };
   reader.readAsDataURL(file);
+}
+
+document.addEventListener("input", function (e) {
+  var el = e.target;
+  if (!el || !el.getAttribute) return;
+  var kind = el.getAttribute("data-kind"), f = el.getAttribute("data-f");
+  if (kind === "p" && f) {
+    var card = el.closest(".acard"); if (!card) return;
+    var pid = card.getAttribute("data-card");
+    state[pid] = state[pid] || {}; state[pid][f] = el.value;
+    save(LS_PRODUCTS, state); renderStatus();
+    return;
+  }
+  var tf = el.getAttribute("data-tf");
+  if (tf) {
+    var row = el.closest("[data-trend]"); if (!row) return;
+    trends[parseInt(row.getAttribute("data-trend"), 10)][tf] = el.value;
+    save(LS_TRENDS, trends); renderStatus();
+    return;
+  }
+  var ff = el.getAttribute("data-ff");
+  if (ff) {
+    var frow = el.closest("[data-faq]"); if (!frow) return;
+    faqs[parseInt(frow.getAttribute("data-faq"), 10)][ff] = el.value;
+    save(LS_FAQS, faqs); renderStatus();
+  }
 });
 
+document.addEventListener("change", function (e) {
+  var el = e.target;
+  if (!el || !el.getAttribute) return;
+  var pid = el.getAttribute("data-file");
+  if (pid !== null) {
+    var file = el.files && el.files[0]; if (!file) return;
+    compressImage(file, function (dataUrl) {
+      state[pid] = state[pid] || {}; state[pid].img = dataUrl;
+      save(LS_PRODUCTS, state);
+      var pv = document.getElementById("img-" + pid); if (pv) pv.src = dataUrl;
+      var lab = document.getElementById("file-" + pid); if (lab) lab.textContent = "已更新图片（草稿）";
+      renderStatus(); toast("图片已更新，点“发布产品”后生效");
+    });
+    return;
+  }
+  var ti = el.getAttribute("data-tcover");
+  if (ti !== null) {
+    var tfile = el.files && el.files[0]; if (!tfile) return;
+    compressImage(tfile, function (dataUrl) {
+      var idx = parseInt(ti, 10);
+      trends[idx].cover = dataUrl;
+      save(LS_TRENDS, trends); renderTrends(); renderStatus();
+      toast("封面图已更新，发布后生效");
+    });
+  }
+});
+
+document.getElementById("btnAddTrend").addEventListener("click", function () {
+  trends.unshift({
+    id: "t-" + Date.now(), cat: "唇妆", cat_en: "Lip Makeup",
+    title_zh: "", title_en: "", summary_zh: "", summary_en: "",
+    body_zh: "", body_en: "", cover: "", date: new Date().toISOString().slice(0, 10)
+  });
+  save(LS_TRENDS, trends); renderTrends(); renderStatus();
+  toast("已新增文章草稿，填写后点「发布趋势文章」");
+});
+document.getElementById("btnAddFaq").addEventListener("click", function () {
+  faqs.unshift({ id: "f-" + Date.now(), q_zh: "", q_en: "", a_zh: "", a_en: "", date: new Date().toISOString().slice(0, 10) });
+  save(LS_FAQS, faqs); renderFaqs(); renderStatus();
+  toast("已新增问题草稿，填写后点「发布常见问题」");
+});
 document.addEventListener("click", function (e) {
-  var el = e.target.closest ? e.target.closest("[data-revert]") : null;
+  var el = e.target.closest ? e.target.closest("[data-revert],[data-del-trend],[data-del-faq]") : null;
   if (!el) return;
-  var pid = el.getAttribute("data-revert");
-  delete state[pid];
-  delete PUBLISHED[pid];
-  saveState();
-  render();
-  toast("已恢复默认，发布后生效");
+  if (el.hasAttribute("data-revert")) {
+    var pid = el.getAttribute("data-revert");
+    delete state[pid]; delete PUB_PRODUCTS[pid];
+    save(LS_PRODUCTS, state); renderProducts(); renderStatus();
+    toast("已恢复默认，发布后生效");
+  } else if (el.hasAttribute("data-del-trend")) {
+    var ti = parseInt(el.getAttribute("data-del-trend"), 10);
+    if (!confirm("确定删除这篇趋势文章吗？（发布后线上也会移除）")) return;
+    trends.splice(ti, 1); save(LS_TRENDS, trends); renderTrends(); renderStatus();
+    toast("已删除，发布后生效");
+  } else if (el.hasAttribute("data-del-faq")) {
+    var fi = parseInt(el.getAttribute("data-del-faq"), 10);
+    if (!confirm("确定删除这条常见问题吗？（发布后线上也会移除）")) return;
+    faqs.splice(fi, 1); save(LS_FAQS, faqs); renderFaqs(); renderStatus();
+    toast("已删除，发布后生效");
+  }
 });
 
+/* 导出 / 导入 / 清空 */
 document.getElementById("btnExport").addEventListener("click", function () {
-  var js = overridesToJs(buildOverrides());
-  var blob = new Blob([js], { type: "text/javascript;charset=utf-8" });
+  var name, content, fname;
+  if (activeTab === "products") { name = "products.js"; content = toJs("HS_PRODUCTS", buildOverrides()); fname = "products.js"; }
+  else if (activeTab === "trends") { name = "trends.js"; content = toJs("HS_TRENDS", trendsPayload()); fname = "trends.js"; }
+  else { name = "faqs.js"; content = toJs("HS_FAQS", faqsPayload()); fname = "faqs.js"; }
+  var blob = new Blob([content], { type: "text/javascript;charset=utf-8" });
   var a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = "products.js";
+  a.href = URL.createObjectURL(blob); a.download = fname;
   document.body.appendChild(a); a.click(); a.remove();
-  toast("已导出 products.js，覆盖到 assets/products.js 即可全站生效");
+  toast("已导出 " + name + "，覆盖到 assets/" + name + " 即可生效");
 });
-
 document.getElementById("importFile").addEventListener("change", function (e) {
   var file = e.target.files && e.target.files[0]; if (!file) return;
   var reader = new FileReader();
   reader.onload = function () {
     try {
-      var txt = String(reader.result || "");
-      var m = txt.match(/\{[\s\S]*\}/);
+      var txt = String(reader.result || ""), m = txt.match(/\{[\s\S]*\}|\[[\s\S]*\]/);
       var obj = JSON.parse(m ? m[0] : txt);
-      Object.keys(obj).forEach(function (pid) { if (DEFAULTS[pid]) { state[pid] = Object.assign(state[pid] || {}, obj[pid]); } });
-      saveState(); render(); toast("已导入为草稿");
+      if (Array.isArray(obj)) { trends = obj; save(LS_TRENDS, trends); }
+      else Object.keys(obj).forEach(function (pid) { if (DEFAULTS[pid]) state[pid] = Object.assign(state[pid] || {}, obj[pid]); });
+      save(LS_PRODUCTS, state); renderProducts(); renderTrends(); renderStatus(); toast("已导入为草稿");
     } catch (err) { toast("导入失败：文件格式不正确"); }
   };
-  reader.readAsText(file);
-  e.target.value = "";
+  reader.readAsText(file); e.target.value = "";
 });
-
-document.getElementById("btnResetAll").addEventListener("click", function () {
-  if (!confirm("确定清除全部修改并恢复默认吗？（发布后线上也会恢复默认）")) return;
-  state = {}; PUBLISHED = {}; saveState(); render(); toast("已恢复默认，发布后生效");
+document.getElementById("btnResetProducts").addEventListener("click", function () {
+  if (!confirm("确定清除全部产品修改并恢复默认吗？")) return;
+  state = {}; PUB_PRODUCTS = {}; save(LS_PRODUCTS, state); renderProducts(); renderStatus(); toast("已恢复默认，发布产品后生效");
+});
+document.getElementById("btnClearTrends").addEventListener("click", function () {
+  if (!confirm("确定清空趋势文章草稿吗？（线上已发布内容不受影响，需再发布一次才会移除）")) return;
+  trends = JSON.parse(JSON.stringify(PUB_TRENDS)); save(LS_TRENDS, trends); renderTrends(); renderStatus(); toast("草稿已还原为线上版本");
+});
+document.getElementById("btnClearFaqs").addEventListener("click", function () {
+  if (!confirm("确定清空常见问题草稿吗？（线上已发布内容不受影响，需再发布一次才会移除）")) return;
+  faqs = JSON.parse(JSON.stringify(PUB_FAQS)); save(LS_FAQS, faqs); renderFaqs(); renderStatus(); toast("草稿已还原为线上版本");
 });
 
 /* ---------------- GitHub 发布 ---------------- */
 function getToken() { return localStorage.getItem(TOKEN_KEY) || ""; }
-
 function b64utf8(str) {
   var bytes = new TextEncoder().encode(str), bin = "";
   for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
   return btoa(bin);
 }
-
 async function gh(method, path, body, token) {
   var tk = token || getToken();
   if (!tk) { var e0 = new Error("NO_TOKEN"); e0.code = "NO_TOKEN"; throw e0; }
   var res = await fetch("https://api.github.com" + path, {
     method: method,
-    headers: {
-      "Authorization": "Bearer " + tk,
-      "Accept": "application/vnd.github+json",
-      "Content-Type": "application/json"
-    },
+    headers: { "Authorization": "Bearer " + tk, "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
     body: body ? JSON.stringify(body) : undefined
   });
   var text = await res.text(), data = null;
   try { data = text ? JSON.parse(text) : null; } catch (e) {}
   if (!res.ok) {
     var err = new Error((data && data.message) || ("HTTP " + res.status));
-    err.status = res.status;
-    throw err;
+    err.status = res.status; throw err;
   }
   return data;
 }
-
 function ghErr(err) {
   if (!err) return "未知错误";
   if (err.code === "NO_TOKEN") return "请先设置 GitHub Token";
   if (err.status === 401) return "Token 无效或已过期，请重新生成";
   if (err.status === 403) return "Token 没有写入权限（需 Contents: Read and write），或触发频率限制";
-  if (err.status === 404) return "找不到仓库或文件：请确认 Token 勾选了 langcsv2.github.io 且有 Contents 读写权限";
+  if (err.status === 404) return "找不到仓库或文件：请确认 Token 勾选了 langcsv2.github.io";
   if (err.status === 409) return "文件刚被别处修改，请再点一次发布";
   if (err.status === 422) return "提交被拒绝（内容可能为空或格式有误）";
   return err.message || "网络错误，请检查网络后重试";
 }
-
 async function getSha(path) {
   try {
     var data = await gh("GET", "/repos/" + REPO + "/contents/" + path + "?ref=" + BRANCH);
     return data && data.sha ? data.sha : null;
-  } catch (e) {
-    if (e.status === 404) return null;
-    throw e;
-  }
+  } catch (e) { if (e.status === 404) return null; throw e; }
 }
-
 async function putFile(path, contentB64, message) {
   for (var attempt = 0; attempt < 2; attempt++) {
     var sha = await getSha(path);
     var body = { message: message, content: contentB64, branch: BRANCH };
     if (sha) body.sha = sha;
-    try {
-      return await gh("PUT", "/repos/" + REPO + "/contents/" + path, body);
-    } catch (e) {
-      if (e.status === 409 && attempt === 0) continue;
-      throw e;
+    try { return await gh("PUT", "/repos/" + REPO + "/contents/" + path, body); }
+    catch (e) { if (e.status === 409 && attempt === 0) continue; throw e; }
+  }
+}
+function refreshTokenUI() {
+  var has = !!getToken(), el = document.getElementById("connState");
+  el.classList.toggle("ok", has);
+  el.querySelector("span").textContent = has ? "Token 已设置" : "Token 未设置";
+  document.getElementById("tokenState").textContent = has
+    ? "已保存 Token（只存在本机浏览器，不会写进网页代码）。"
+    : "尚未设置 Token：在「发布设置」里生成并粘贴。";
+}
+
+function validate(tab) {
+  if (tab === "trends") {
+    for (var i = 0; i < trends.length; i++) {
+      if (!trends[i].title_zh.trim() && !trends[i].title_en.trim()) throw new Error("第 " + (i + 1) + " 篇文章还没有标题，请填写后再发布");
+    }
+  }
+  if (tab === "faqs") {
+    for (var j = 0; j < faqs.length; j++) {
+      if (!faqs[j].q_zh.trim() && !faqs[j].q_en.trim()) throw new Error("第 " + (j + 1) + " 条问题还没有填写问题，请补充后再发布");
+      if (!faqs[j].a_zh.trim() && !faqs[j].a_en.trim()) throw new Error("第 " + (j + 1) + " 条问题还没有填写回答，请补充后再发布");
     }
   }
 }
 
-function refreshTokenUI() {
-  var has = !!getToken();
-  document.getElementById("btnToken").textContent = has ? "Token 已设置" : "设置 Token";
-  document.getElementById("tokenState").textContent = has
-    ? "已保存 Token（只存在本机浏览器，不会写进网页代码）。"
-    : "尚未设置 Token：点右上角“设置 Token”，按上面步骤生成后粘贴到这里。";
+async function publishTab(tab, labelEl) {
+  var cfg = {
+    products: { path: "assets/products.js", varName: "HS_PRODUCTS", data: buildOverrides(), msg: "admin: publish products" },
+    trends: { path: "assets/trends.js", varName: "HS_TRENDS", data: trendsPayload(), msg: "admin: publish trends" },
+    faqs: { path: "assets/faqs.js", varName: "HS_FAQS", data: faqsPayload(), msg: "admin: publish faqs" }
+  }[tab];
+  validate(tab);
+  /* 上传新封面 / 产品图 */
+  var uploads = [];
+  if (tab === "products") {
+    Object.keys(state).forEach(function (pid) {
+      if (state[pid] && typeof state[pid].img === "string" && /^data:image\//.test(state[pid].img)) uploads.push({ id: pid, data: state[pid].img, field: "img" });
+    });
+  } else if (tab === "trends") {
+    trends.forEach(function (it) {
+      if (typeof it.cover === "string" && /^data:image\//.test(it.cover)) uploads.push({ id: it.id, data: it.cover, item: it, field: "cover" });
+    });
+  }
+  for (var i = 0; i < uploads.length; i++) {
+    var u = uploads[i], b64 = u.data.slice(u.data.indexOf(",") + 1);
+    if (labelEl) labelEl.textContent = "上传图片 " + (i + 1) + "/" + uploads.length;
+    var imgPath = "assets/img/custom/" + u.id + ".jpg";
+    await putFile(imgPath, b64, "admin: upload " + u.id);
+    var finalPath = imgPath + "?v=" + Date.now();
+    if (u.field === "img") cfg.data[u.id] = cfg.data[u.id] || {};
+    cfg.data[u.id][u.field] = finalPath;
+    if (u.item) u.item.cover = finalPath;
+  }
+  if (labelEl) labelEl.textContent = "提交中…";
+  await putFile(cfg.path, b64utf8(toJs(cfg.varName, cfg.data)), cfg.msg);
+  if (tab === "products") { PUB_PRODUCTS = cfg.data; state = {}; save(LS_PRODUCTS, state); renderProducts(); }
+  if (tab === "trends") { PUB_TRENDS = cfg.data; trends = JSON.parse(JSON.stringify(cfg.data)); save(LS_TRENDS, trends); renderTrends(); }
+  if (tab === "faqs") { PUB_FAQS = cfg.data; faqs = JSON.parse(JSON.stringify(cfg.data)); save(LS_FAQS, faqs); renderFaqs(); }
+  renderStatus();
+  toast("已发布「" + TITLES[tab][0] + "」，1–2 分钟后全站生效");
 }
 
-document.getElementById("btnToken").addEventListener("click", function () {
-  var p = document.getElementById("tokenPanel");
-  p.style.display = p.style.display === "none" ? "block" : "none";
-  if (p.style.display === "block") document.getElementById("tokenInput").focus();
+async function withPublish(btn, fn) {
+  if (!getToken()) {
+    switchTab("settings");
+    toast("请先设置 GitHub Token");
+    return;
+  }
+  var old = btn.textContent;
+  btn.disabled = true;
+  try { await fn(btn); }
+  catch (err) { toast(err && /第 \d+/.test(err.message || "") ? err.message : "发布失败：" + ghErr(err)); }
+  finally { btn.disabled = false; btn.textContent = old; }
+}
+
+document.getElementById("btnPublishOne").addEventListener("click", function () {
+  var tab = activeTab;
+  if (tab === "settings") return;
+  withPublish(this, function (btn) { return publishTab(tab, btn); });
+});
+document.getElementById("btnPublishAll").addEventListener("click", function () {
+  withPublish(this, async function () {
+    await publishTab("products");
+    await publishTab("trends");
+    await publishTab("faqs");
+  });
 });
 
 document.getElementById("btnSaveToken").addEventListener("click", async function () {
-  var input = document.getElementById("tokenInput");
-  var tk = input.value.trim();
+  var input = document.getElementById("tokenInput"), tk = input.value.trim();
   if (!tk) { toast("请先粘贴 Token"); return; }
   var btn = this; btn.disabled = true; btn.textContent = "验证中…";
   try {
     var d = await gh("GET", "/repos/" + REPO, null, tk);
     if (d && d.permissions && d.permissions.push === false) throw new Error("这个 Token 没有该仓库的写入权限");
-    localStorage.setItem(TOKEN_KEY, tk);
-    input.value = "";
-    refreshTokenUI();
-    document.getElementById("tokenPanel").style.display = "none";
+    localStorage.setItem(TOKEN_KEY, tk); input.value = ""; refreshTokenUI();
     toast("Token 已验证并保存");
   } catch (err) {
-    if (err && /写入权限/.test(err.message || "")) toast("这个 Token 没有该仓库的写入权限，请把 Contents 设为 Read and write");
-    else toast("验证失败：" + ghErr(err));
+    toast(/写入权限/.test(err.message || "") ? "这个 Token 没有写入权限，请把 Contents 设为 Read and write" : "验证失败：" + ghErr(err));
   } finally { btn.disabled = false; btn.textContent = "保存并验证"; }
 });
-
 document.getElementById("btnClearToken").addEventListener("click", function () {
-  localStorage.removeItem(TOKEN_KEY);
-  refreshTokenUI();
-  toast("已清除本机保存的 Token");
+  localStorage.removeItem(TOKEN_KEY); refreshTokenUI(); toast("已清除本机保存的 Token");
 });
-
 document.getElementById("btnCopyToken").addEventListener("click", async function () {
-  var tk = getToken();
-  if (!tk) { toast("尚未设置 Token"); return; }
-  try {
-    await navigator.clipboard.writeText(tk);
-    toast("Token 已复制，可粘贴到手机后台的 Token 输入框");
-  } catch (e) {
-    toast("复制失败：请手动选中 Token 输入框内容复制");
-  }
+  var tk = getToken(); if (!tk) { toast("尚未设置 Token"); return; }
+  try { await navigator.clipboard.writeText(tk); toast("Token 已复制，可粘贴到手机后台"); }
+  catch (e) { toast("复制失败：请手动选中 Token 输入框内容复制"); }
 });
 
-document.getElementById("btnPublish").addEventListener("click", async function () {
-  var btn = this;
-  if (!getToken()) {
-    document.getElementById("tokenPanel").style.display = "block";
-    toast("请先设置 GitHub Token");
-    return;
-  }
-  var overrides = buildOverrides();
-  var uploads = Object.keys(state).filter(function (pid) {
-    return state[pid] && typeof state[pid].img === "string" && /^data:image\//.test(state[pid].img);
-  });
-  var oldLabel = btn.textContent;
-  btn.disabled = true; btn.textContent = uploads.length ? "上传图片 0/" + uploads.length : "发布中…";
-  try {
-    for (var i = 0; i < uploads.length; i++) {
-      var pid = uploads[i], img = state[pid].img;
-      var b64 = img.slice(img.indexOf(",") + 1);
-      btn.textContent = "上传图片 " + (i + 1) + "/" + uploads.length;
-      await putFile("assets/img/custom/" + pid + ".jpg", b64, "admin: upload " + pid);
-      overrides[pid] = overrides[pid] || {};
-      overrides[pid].img = "assets/img/custom/" + pid + ".jpg?v=" + Date.now();
-    }
-    btn.textContent = "发布中…";
-    await putFile(PRODUCTS_PATH, b64utf8(overridesToJs(overrides)), "admin: publish products");
-    PUBLISHED = overrides;
-    state = {};
-    saveState();
-    render();
-    var n = Object.keys(overrides).length;
-    document.getElementById("tip").textContent = "已发布（" + n + " 款产品有自定义内容）· GitHub Pages 正在重建，约 1–2 分钟后全站生效";
-    toast("已发布，1–2 分钟后全站生效");
-  } catch (err) {
-    toast("发布失败：" + ghErr(err));
-  } finally {
-    btn.disabled = false; btn.textContent = oldLabel;
-  }
-});
-
-render();
+renderProducts(); renderTrends(); renderFaqs();
+switchTab(TITLES[(location.hash || "").replace("#", "")] ? (location.hash || "").replace("#", "") : "products");
 refreshTokenUI();
-if (!getToken()) document.getElementById("tokenPanel").style.display = "block";
-var publishedCount = Object.keys(PUBLISHED).length;
-document.getElementById("tip").textContent = "共 " + Object.keys(DEFAULTS).length + " 款产品 · "
-  + (publishedCount ? "线上已有 " + publishedCount + " 款自定义内容" : "线上目前是默认内容")
-  + " · 草稿只保存在本机浏览器，点“发布到线上”才会更新全站";
+window.addEventListener("hashchange", function () {
+  var t = (location.hash || "").replace("#", "");
+  if (TITLES[t]) switchTab(t);
+});
 </script>
 </body>
 </html>
