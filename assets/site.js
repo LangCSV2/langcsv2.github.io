@@ -19,6 +19,12 @@
       var next = lang === "zh" ? el.getAttribute("data-zh") : el.getAttribute("data-en");
       if (next !== null) el.innerHTML = next;
     });
+    document.querySelectorAll("img[data-zh-alt]").forEach(function (img) {
+      if (!img.hasAttribute("data-en-alt")) {
+        img.setAttribute("data-en-alt", img.getAttribute("alt") || "");
+      }
+      img.setAttribute("alt", lang === "zh" ? img.getAttribute("data-zh-alt") : img.getAttribute("data-en-alt"));
+    });
     document.querySelectorAll("[data-setlang]").forEach(function (b) {
       b.classList.toggle("on", b.getAttribute("data-setlang") === lang);
     });

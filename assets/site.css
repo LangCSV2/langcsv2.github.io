@@ -17,7 +17,7 @@
   --paper:#ffffff; --cream:#f5f5f7; --white:#fff;
   --wine:#a8445f; --wine-deep:#8a2f49; --wine-dark:#1d1d1f; --wine-soft:#fbeef1;
   --gold:#c9a24a; --gold-lt:#f3e6c8; --gold-deep:#8a6a2a;
-  --green:#07c160;
+  --green:#8a2f49;
   --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun","Noto Naskh Arabic","Geeza Pro",Georgia,"Times New Roman",serif;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   --wrap:1120px; --rad:18px;
@@ -178,7 +178,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:#fff;
 }
 .lang button{padding:6px 10px;font-size:12.5px;color:var(--muted);font-weight:600}
-.lang button.on{background:var(--wine-dark);color:#fff}
+.lang button.on{background:var(--wine);color:#fff}
 .lang button+button{border-left:1px solid var(--line)}
 .iconbtn{
   width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;
@@ -961,7 +961,7 @@ body{background:#fff;color:var(--ink)}
 .dropdown a:hover .en{color:var(--wine)}
 .lang{border-radius:980px;border-color:#d2d2d7}
 .lang button{padding:5px 11px;border-radius:980px;font-size:12px}
-.lang button.on{background:#1d1d1f;color:#fff}
+.lang button.on{background:var(--wine);color:#fff}
 .lang a{padding:5px 11px;font-size:12px;border-radius:980px}
 .iconbtn{border-color:#d2d2d7;background:#fff;color:#424245}
 .iconbtn:hover{border-color:var(--wine);color:var(--wine)}
@@ -970,7 +970,8 @@ body{background:#fff;color:var(--ink)}
 .more-menu{border-radius:16px;border-color:#e8e8ed;box-shadow:0 18px 50px rgba(0,0,0,.14)}
 .more-menu a{border-radius:10px}
 
-/* 右侧两个行动入口：做自己的产品（描边）与帮你挑好（实心）并列 */
+/* 头部只保留一个实心主 CTA（免费看效果图）：
+   做自己的产品=描边，帮你挑好=轻量文字入口 */
 .startbtn{
   display:inline-flex;align-items:center;padding:8px 14px;border-radius:980px;
   background:#fff;color:var(--wine-deep);border:1px solid var(--wine);
@@ -978,11 +979,11 @@ body{background:#fff;color:var(--ink)}
 }
 .startbtn:hover{background:var(--wine-soft);transform:translateY(-1px)}
 .pickbtn{
-  display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:980px;
-  background:var(--wine);color:#fff;font-size:14px;font-weight:600;white-space:nowrap;
-  box-shadow:0 4px 14px rgba(168,68,95,.25);transition:.18s;
+  display:inline-flex;align-items:center;gap:6px;padding:8px 6px;border-radius:6px;
+  background:transparent;color:var(--ink-2);font-size:14px;font-weight:600;white-space:nowrap;
+  transition:.18s;
 }
-.pickbtn:hover{background:var(--wine-deep);transform:translateY(-1px)}
+.pickbtn:hover{background:var(--wine-soft);color:var(--wine-deep)}
 .pickbtn svg{width:13px;height:13px;flex:none}
 
 /* 原 More 下拉内容常驻平铺为子导航条，不再隐藏 */
@@ -1043,7 +1044,7 @@ body{background:#fff;color:var(--ink)}
 .input{border-color:#d2d2d7;border-radius:12px;background:#fff}
 .input:focus{border-color:var(--wine);box-shadow:0 0 0 3px rgba(168,68,95,.12)}
 .opts button{border-color:#d2d2d7;background:#fff}
-.opts button.on{background:#1d1d1f;border-color:#1d1d1f;color:#fff}
+.opts button.on{background:var(--wine);border-color:var(--wine);color:#fff}
 .sw{box-shadow:0 0 0 1px #d2d2d7}
 
 /* 出图舞台：浅灰底、深色文字 */
@@ -1095,7 +1096,7 @@ form.lead .lead-note{color:var(--muted)}
 .capbar b{color:#1d1d1f}
 .tabs{border-bottom-color:#e8e8ed}
 .tab{color:var(--muted)}
-.tab.on{color:#1d1d1f;border-color:var(--wine)}
+.tab.on{color:var(--wine-deep);border-color:var(--wine)}
 .cert{border-color:#e8e8ed;border-radius:12px;color:var(--wine-deep)}
 .steps .step{border-top-color:#d2d2d7}
 .step .sn{color:var(--wine)}
@@ -1133,7 +1134,7 @@ form.lead .lead-note{color:var(--muted)}
 
 /* 移动端底条 */
 .mbar{background:rgba(255,255,255,.94);border-top-color:#e8e8ed}
-.mbar .wa-btn{border-color:#d2d2d7;border-radius:980px;color:#07c160}
+.mbar .wa-btn{border-color:#d2d2d7;border-radius:980px;color:var(--wine-deep)}
 
 /* 搜索弹窗 */
 .search-modal{background:rgba(0,0,0,.35)}
@@ -1147,13 +1148,11 @@ form.lead .lead-note{color:var(--muted)}
 }
 .dock-btn .di{
   width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.16);transition:transform .18s,box-shadow .18s;
+  background:#2e161b;color:#edd9a8;box-shadow:0 10px 24px rgba(46,22,27,.22);
+  transition:transform .18s,box-shadow .18s,background .18s,color .18s;
 }
-.dock-btn:hover .di{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.22)}
+.dock-btn:hover .di{background:var(--wine);color:#fff;transform:translateY(-2px);box-shadow:0 14px 30px rgba(168,68,95,.3)}
 .dock-btn .di svg{width:22px;height:22px}
-.dock-btn.wx .di{background:#07c160}
-.dock-btn.wa .di{background:#128c7e}
-.dock-btn.pv .di{background:var(--wine)}
 .dock-btn span{background:rgba(255,255,255,.92);padding:1px 7px;border-radius:980px;border:1px solid #e8e8ed;line-height:1.6;white-space:nowrap}
 
 /* 悬浮弹窗 modal */
@@ -1389,3 +1388,34 @@ p,.lead,.micro,.tiny,.card p,.c-note,.c-meta dd,.kit-body p,.catcard p,.reason p
 
 /* 后台发布文章封面图 */
 .article .a-art img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ============================================================
+   P1 / P2 视觉一致性收尾
+   ============================================================ */
+
+/* P1-8 卡片标题字体统一：所有 h1–h3 走衬线，仅极小的全大写功能标签保留无衬线 */
+h1,h2,h3,.h1,.h2,.h3{font-family:var(--serif)}
+.whybox h3,.fmodal-card h3 small{font-family:var(--sans)}
+
+/* P1-9 舞台卡 LIP/EYE/BASE 为说明性文字，去掉胶囊描边避免被误认为按钮 */
+.stage-txt .stage-meta{gap:0;margin-top:8px}
+.stage-txt .stage-meta span{
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);border:0;border-radius:0;padding:0;cursor:default;
+}
+.stage-txt .stage-meta span+span::before{content:"·";margin:0 7px;color:var(--line)}
+
+/* P2-15 首屏信任条：资质做成小徽章，字号与对比度抬升 */
+.trust .certs{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.trust .certs b{
+  font-family:var(--serif);font-size:13.5px;font-weight:700;letter-spacing:.06em;
+  color:var(--wine-deep);background:var(--wine-soft);border:1px solid #e7ccd2;
+  border-radius:5px;padding:3px 9px;line-height:1.4;white-space:nowrap;
+}
+.trust small{color:var(--ink-2);font-size:13.5px}
+/* 首页主视觉是组合陈列，比网格产品卡略放大，保持首屏分量 */
+.hero-art .frame img{transform:scale(1.16)}
+@media (max-width:720px){
+  .trust{gap:10px;padding:14px 0}
+  .trust .certs b{font-size:12.5px;padding:2px 7px}
+}
