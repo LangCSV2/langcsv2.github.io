@@ -1355,3 +1355,17 @@ form.lead .lead-note{color:var(--muted)}
   body{padding-bottom:0}
   .brand::before{display:none}
 }
+
+/* ---------- 中文标题排版：按语义平衡折行，杜绝末行只吊一个字 ---------- */
+h1,h2,h3,h4,.h1,.h2,.h3,.h4,.hero-title,.phero h1,.pinfo h1,.footcta h2,.prose h2,.prose blockquote{
+  text-wrap:balance;
+}
+p,.lead,.micro,.tiny,.card p,.c-note,.c-meta dd,.kit-body p,.catcard p,.reason p,.step p,
+.point p,.faq details p,.prose p,.prose li,.entry p,.article p,.subcard p,.edpick p,
+.prow .p-why,.finish p,.way p,.way li,.rationale p,.path span,.morecard .mt span{
+  text-wrap:pretty;
+}
+[data-lang="zh"] h1,[data-lang="zh"] h2,[data-lang="zh"] .hero-title,
+[data-lang="zh"] .footcta h2,[data-lang="zh"] .prose h2{
+  line-break:strict;word-break:normal;
+}
