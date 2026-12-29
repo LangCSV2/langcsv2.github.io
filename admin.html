@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
+<title>后台管理 · Hueseen</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+body{background:#f5f5f7;color:#1d1d1f;padding-bottom:60px}
+.abar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid #e8e8ed}
+.awrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.abar .awrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:60px}
+.abrand{font-size:19px;font-weight:600;letter-spacing:.01em}
+.abrand span{color:#a8445f;font-weight:500;font-size:14px;margin-left:8px}
+.aacts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.abtn{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:980px;border:1px solid #d2d2d7;background:#fff;font-size:13px;color:#1d1d1f;cursor:pointer;font-weight:500}
+.abtn:hover{border-color:#a8445f;color:#a8445f}
+.abtn-primary{background:#a8445f;border-color:#a8445f;color:#fff}
+.abtn-primary:hover{background:#8a2f49;border-color:#8a2f49;color:#fff}
+.abtn-danger{color:#c0392b;border-color:#f0d2ce}
+.anote{background:#fff;border:1px solid #e8e8ed;border-radius:20px;padding:18px 22px;margin:22px 0;font-size:13px;color:#424245;line-height:1.8}
+.anote b{color:#1d1d1f}
+.anote code{background:#f5f5f7;border-radius:6px;padding:1px 6px;font-size:12px}
+.agrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.acard{background:#fff;border:1px solid #e8e8ed;border-radius:22px;padding:18px;display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:start}
+.acard .aimg{aspect-ratio:1/1;border:1px solid #e8e8ed;border-radius:16px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
+.acard .aimg img{width:100%;height:100%;object-fit:cover;display:block}
+.acard .afields{display:grid;gap:9px;min-width:0}
+.acard label{font-size:11px;font-weight:700;letter-spacing:.06em;color:#6e6e73;text-transform:uppercase;display:block;margin-bottom:4px}
+.acard input[type=text],.acard textarea{width:100%;border:1px solid #d2d2d7;border-radius:10px;padding:9px 11px;font-size:13px;font-family:inherit;background:#fff;color:#1d1d1f}
+.acard textarea{resize:vertical;min-height:62px;line-height:1.6}
+.acard input:focus,.acard textarea:focus{outline:none;border-color:#a8445f;box-shadow:0 0 0 3px rgba(168,68,95,.12)}
+.acard .arow{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.acard .afoot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:2px}
+.acard .afoot .abtn{padding:6px 12px;font-size:12px}
+.acard .file{font-size:12px;color:#6e6e73}
+.acard .pid{font-size:11px;color:#86868b;letter-spacing:.04em}
+.atip{font-size:12px;color:#6e6e73;margin-top:8px}
+.atoast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#1d1d1f;color:#fff;padding:10px 18px;border-radius:980px;font-size:13px;opacity:0;transition:.25s;z-index:50;pointer-events:none}
+.atoast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){.agrid{grid-template-columns:1fr}.acard{grid-template-columns:120px 1fr}}
+@media (max-width:600px){.acard{grid-template-columns:1fr}.acard .arow{grid-template-columns:1fr}.abar .awrap{height:auto;padding:10px 24px;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header class="abar">
+  <div class="awrap">
+    <div class="abrand">Hueseen <span>后台管理 · 产品与图片</span></div>
+    <div class="aacts">
+      <a class="abtn" href="index.html">查看网站</a>
+      <label class="abtn" style="margin:0">导入 JSON<input type="file" id="importFile" accept=".json,.js,application/json" style="display:none"></label>
+      <button class="abtn abtn-primary" id="btnExport" type="button">导出 products.js</button>
+      <button class="abtn abtn-danger" id="btnResetAll" type="button">恢复默认</button>
+    </div>
+  </div>
+</header>
+
+<main class="awrap">
+  <div class="anote">
+    <b>使用说明：</b>修改名称、推荐理由或上传图片后会自动保存在当前浏览器（<code>localStorage</code>），刷新网站页面即时生效。
+    要让所有访客都看到修改，请点击 <b>导出 products.js</b>，把下载的文件覆盖到 <code>assets/products.js</code> 后重新上传站点即可（纯静态后台，无需服务器）。
+    图片上传会自动压缩到 900px 以内的 JPG。
+  </div>
+  <div class="agrid" id="plist"></div>
+  <div class="atip" id="tip"></div>
+</main>
+<div class="atoast" id="toast"></div>
+
+<script>
+var DEFAULTS = {
+  "veil-gloss": {
+    "en": "Veil Lip Gloss",
+    "zh": "丝绒唇釉",
+    "cat": "唇妆",
+    "img": "assets/img/veil-gloss.png",
+    "why_en": "A gloss that holds light without pulling the lip. The film sets in seconds, so the edge stays where you put it — the easiest first product for a lip line, and the one that photographs best.",
+    "why_zh": "挂光不拉丝的一支唇釉。成膜快，边缘落在你画的位置——唇妆线里最容易先跑起来，也最上镜的一款。"
+  },
+  "matte-stick": {
+    "en": "Weightless Matte Lipstick",
+    "zh": "轻雾口红",
+    "cat": "唇妆",
+    "img": "assets/img/matte-stick.png",
+    "why_en": "A matte bullet that doesn't announce itself as dry. The case is weighted so the cap closes with a solid click — the detail that makes a private label read as a brand.",
+    "why_zh": "哑而不干的一支。管身做了配重，合盖有实心一声——贴牌产品看起来像品牌，就差这个细节。"
+  },
+  "fine-liner": {
+    "en": "Fine Line Lip Pencil",
+    "zh": "细芯唇线笔",
+    "cat": "唇妆",
+    "img": "assets/img/fine-liner.png",
+    "why_en": "A firm core that holds an edge and sharpens clean. The cheapest item in the line, and the one that makes the other two look finished.",
+    "why_zh": "笔芯挺、边缘稳、削得干净。整条线里最便宜的一支，也是让另外两支看起来完整的那一支。"
+  },
+  "cloud-mud": {
+    "en": "Cloud Lip Mud",
+    "zh": "云绒唇泥",
+    "cat": "唇妆",
+    "img": "assets/img/cloud-mud.png",
+    "why_en": "A whipped body that presses into the lip and blurs the line. Sold on texture as much as shade — the format that carries a look on camera.",
+    "why_zh": "慕斯质地压进唇面，边缘自然糊开。卖点是质地，不只是色号——镜头里最吃这一款。"
+  },
+  "nine-pan": {
+    "en": "Nine-Pan Eye Palette",
+    "zh": "九色眼影盘",
+    "cat": "眼妆",
+    "img": "assets/img/nine-pan.png",
+    "why_en": "Three mattes, three pearls, three metallics — a full look in one case, arranged in rows so the customer doesn't have to think. The palette that carries a first eye line.",
+    "why_zh": "三哑光、三珠光、三金属，一盘出一整套妆。按行排好，客人不用想。眼妆线第一盘就靠它。"
+  },
+  "six-pan": {
+    "en": "Six-Pan Eye Palette",
+    "zh": "六色眼影盘",
+    "cat": "眼妆",
+    "img": "assets/img/six-pan.png",
+    "why_en": "A slim case built for travel and for a first purchase. Two rows, two looks — the size that fits a shelf without asking for space.",
+    "why_zh": "为旅行与首购做的薄盘。两行两套妆，货架上不占地方。"
+  },
+  "single-shadow": {
+    "en": "Single Shadow",
+    "zh": "单色眼影",
+    "cat": "眼妆",
+    "img": "assets/img/single-shadow.png",
+    "why_en": "One pan, one shade, repeat purchase. Sold beside the palette for customers who use one colour faster than the rest.",
+    "why_zh": "一格一色，靠复购。摆在盘装旁边，卖给那些某一格用得特别快的人。"
+  },
+  "satin-cushion": {
+    "en": "Satin Cushion",
+    "zh": "缎光气垫",
+    "cat": "底妆",
+    "img": "assets/img/satin-cushion.png",
+    "why_en": "A sealed cushion that keeps the fluid from drying out, with a refill that doubles the shelf life. The fastest base to demonstrate on a counter.",
+    "why_zh": "密封内芯不让料体干掉，配替换芯，货架期翻倍。柜台上一按就能演示的底妆。"
+  },
+  "pressed-powder": {
+    "en": "Pressed Powder",
+    "zh": "定妆粉饼",
+    "cat": "底妆",
+    "img": "assets/img/pressed-powder.png",
+    "why_en": "A compact with a mirror and a sponge, built for touch-ups outside the house. Refillable, so the case keeps selling after the first pan.",
+    "why_zh": "带镜带扑的压盘，为出门补妆做。可换芯，第一盘用完壳还在卖。"
+  },
+  "fluid-foundation": {
+    "en": "Fluid Foundation",
+    "zh": "柔焦粉底液",
+    "cat": "底妆",
+    "img": "assets/img/fluid-foundation.png",
+    "why_en": "A fluid built for a range, not a hero shade. Six depths and three undertones from one base, so the shelf reads as a system rather than a guess.",
+    "why_zh": "为整条色阶而做的料体，不靠一个主推色。同一基底做六个深浅、三种色调，货架看起来是一套系统，而不是猜出来的。"
+  },
+  "cream-blush": {
+    "en": "Cream Blush",
+    "zh": "慕斯腮红",
+    "cat": "底妆",
+    "img": "assets/img/cream-blush.png",
+    "why_en": "A cream that melts into the base without a powder edge, cut to the same card as the lip line. One shade that ties two categories together.",
+    "why_zh": "融进底妆，没有粉感边，与唇妆同卡配色。一个色号，把两个品类系在一起。"
+  }
+};
+var LS_KEY = "hs-admin-products";
+var state = {};
+try { state = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch (e) { state = {}; }
+
+function toast(msg) {
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._tm); t._tm = setTimeout(function () { t.classList.remove("show"); }, 1800);
+}
+function saveState() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { toast("保存失败：图片过大，请压缩后重试"); }
+}
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+  });
+}
+function current(pid, field) {
+  var d = DEFAULTS[pid], s = state[pid] || {};
+  if (s[field] !== undefined && s[field] !== "") return s[field];
+  return d[field];
+}
+
+function render() {
+  var box = document.getElementById("plist");
+  box.innerHTML = Object.keys(DEFAULTS).map(function (pid) {
+    var d = DEFAULTS[pid];
+    var img = current(pid, "img");
+    return '<div class="acard" data-card="' + pid + '">'
+      + '<div><div class="aimg"><img id="img-' + pid + '" src="' + esc(img) + '" alt=""></div>'
+      + '<div class="pid" style="margin-top:8px;text-align:center">' + pid + ' · ' + esc(d.cat) + '</div></div>'
+      + '<div class="afields">'
+      + '<div class="arow"><div><label>中文名</label><input type="text" data-f="zh" value="' + esc(current(pid, "zh")) + '"></div>'
+      + '<div><label>English name</label><input type="text" data-f="en" value="' + esc(current(pid, "en")) + '"></div></div>'
+      + '<div><label>推荐理由（中文）</label><textarea data-f="why_zh">' + esc(current(pid, "why_zh")) + '</textarea></div>'
+      + '<div><label>Why we recommend it (English)</label><textarea data-f="why_en">' + esc(current(pid, "why_en")) + '</textarea></div>'
+      + '<div class="afoot"><label class="abtn" style="margin:0">更换图片<input type="file" accept="image/*" data-file="' + pid + '" style="display:none"></label>'
+      + '<button class="abtn" type="button" data-revert="' + pid + '">恢复此产品默认</button>'
+      + '<span class="file" id="file-' + pid + '"></span></div>'
+      + '</div></div>';
+  }).join("");
+}
+
+function setField(pid, f, val) {
+  state[pid] = state[pid] || {};
+  state[pid][f] = val;
+  saveState();
+}
+
+document.addEventListener("input", function (e) {
+  var el = e.target;
+  if (!el || !el.getAttribute) return;
+  var f = el.getAttribute("data-f");
+  if (!f) return;
+  var card = el.closest(".acard"); if (!card) return;
+  setField(card.getAttribute("data-card"), f, el.value);
+});
+
+document.addEventListener("change", function (e) {
+  var el = e.target;
+  if (!el || el.getAttribute("data-file") === null) return;
+  var pid = el.getAttribute("data-file");
+  var file = el.files && el.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function () {
+    var img = new Image();
+    img.onload = function () {
+      var max = 900, w = img.width, h = img.height;
+      if (Math.max(w, h) > max) { var r = max / Math.max(w, h); w = Math.round(w * r); h = Math.round(h * r); }
+      var c = document.createElement("canvas"); c.width = w; c.height = h;
+      var ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+      var dataUrl = c.toDataURL("image/jpeg", 0.84);
+      state[pid] = state[pid] || {};
+      state[pid].img = dataUrl;
+      saveState();
+      var pv = document.getElementById("img-" + pid); if (pv) pv.src = dataUrl;
+      var lab = document.getElementById("file-" + pid); if (lab) lab.textContent = "已更新图片";
+      toast("图片已更新");
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+document.addEventListener("click", function (e) {
+  var el = e.target.closest ? e.target.closest("[data-revert]") : null;
+  if (!el) return;
+  var pid = el.getAttribute("data-revert");
+  delete state[pid];
+  saveState();
+  render();
+  toast("已恢复默认");
+});
+
+document.getElementById("btnExport").addEventListener("click", function () {
+  var out = {};
+  Object.keys(DEFAULTS).forEach(function (pid) {
+    var s = state[pid] || {};
+    out[pid] = {};
+    ["img", "zh", "en", "why_zh", "why_en"].forEach(function (f) {
+      if (s[f] !== undefined && s[f] !== "" && s[f] !== DEFAULTS[pid][f]) out[pid][f] = s[f];
+    });
+    if (!Object.keys(out[pid]).length) delete out[pid];
+  });
+  var js = "window.HS_PRODUCTS = " + JSON.stringify(out, null, 2) + ";\n";
+  var blob = new Blob([js], { type: "text/javascript;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "products.js";
+  document.body.appendChild(a); a.click(); a.remove();
+  toast("已导出 products.js，覆盖到 assets/products.js 即可全站生效");
+});
+
+document.getElementById("importFile").addEventListener("change", function (e) {
+  var file = e.target.files && e.target.files[0]; if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function () {
+    try {
+      var txt = String(reader.result || "");
+      var m = txt.match(/\{[\s\S]*\}/);
+      var obj = JSON.parse(m ? m[0] : txt);
+      Object.keys(obj).forEach(function (pid) { if (DEFAULTS[pid]) { state[pid] = Object.assign(state[pid] || {}, obj[pid]); } });
+      saveState(); render(); toast("已导入");
+    } catch (err) { toast("导入失败：文件格式不正确"); }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+});
+
+document.getElementById("btnResetAll").addEventListener("click", function () {
+  if (!confirm("确定清除本浏览器里的全部修改并恢复默认吗？")) return;
+  state = {}; saveState(); render(); toast("已恢复默认");
+});
+
+render();
+document.getElementById("tip").textContent = "共 " + Object.keys(DEFAULTS).length + " 款产品 · 数据保存在浏览器本地，可随时导出为 products.js";
+</script>
+</body>
+</html>
