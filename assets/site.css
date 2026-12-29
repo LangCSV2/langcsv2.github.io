@@ -1369,3 +1369,20 @@ p,.lead,.micro,.tiny,.card p,.c-note,.c-meta dd,.kit-body p,.catcard p,.reason p
 [data-lang="zh"] .footcta h2,[data-lang="zh"] .prose h2{
   line-break:strict;word-break:normal;
 }
+
+
+/* ---------- 文章卡跨列对齐：图 / 分类 / 标题 / 摘要 / 阅读 共享行高 ---------- */
+.article{
+  display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0;
+  background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  transition:.2s;
+}
+.article .a-body{display:contents}
+.article .a-art{grid-row:1}
+.article .a-meta{grid-row:2;margin:20px 22px 0}
+.article h3{grid-row:3;margin:8px 22px 0}
+.article p{grid-row:4;margin:10px 22px 0}
+.article .btn-link{grid-row:5;margin:14px 22px 22px;justify-self:start;align-self:start}
+
+/* 中文标题按标点切分为语义块，避免把「一张」「系列」这类词拆到两行 */
+.clause{display:inline-block;max-width:100%}
