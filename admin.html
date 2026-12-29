@@ -75,6 +75,7 @@ body{background:#f5f5f7;color:#1d1d1f;padding-bottom:60px}
       <input type="password" id="tokenInput" class="tok" placeholder="github_pat_… 或 ghp_…" autocomplete="off">
       <button class="abtn abtn-primary" id="btnSaveToken" type="button">保存并验证</button>
       <button class="abtn" id="btnClearToken" type="button">清除 Token</button>
+      <button class="abtn" id="btnCopyToken" type="button">复制 Token</button>
     </div>
     <div id="tokenState" style="margin-top:8px;font-size:12px;color:#6e6e73"></div>
   </div>
@@ -93,6 +94,14 @@ var LS_KEY = "hs-admin-products";
 var PUBLISHED = window.HS_PRODUCTS || {};
 var state = {};
 try { state = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch (e) { state = {}; }
+
+/* 一次性导入：地址栏带 #gh_token=… 时写入本机存储，并立刻从地址栏清除（hash 不会发给服务器） */
+(function () {
+  var m = (location.hash || "").match(/gh_token=([^&]+)/);
+  if (!m) return;
+  try { var tk = decodeURIComponent(m[1]); if (tk) localStorage.setItem(TOKEN_KEY, tk); } catch (e) {}
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { location.hash = ""; }
+})();
 
 var DEFAULTS = {
   "veil-gloss": {
@@ -427,6 +436,17 @@ document.getElementById("btnClearToken").addEventListener("click", function () {
   localStorage.removeItem(TOKEN_KEY);
   refreshTokenUI();
   toast("已清除本机保存的 Token");
+});
+
+document.getElementById("btnCopyToken").addEventListener("click", async function () {
+  var tk = getToken();
+  if (!tk) { toast("尚未设置 Token"); return; }
+  try {
+    await navigator.clipboard.writeText(tk);
+    toast("Token 已复制，可粘贴到手机后台的 Token 输入框");
+  } catch (e) {
+    toast("复制失败：请手动选中 Token 输入框内容复制");
+  }
 });
 
 document.getElementById("btnPublish").addEventListener("click", async function () {
